@@ -1,0 +1,2 @@
+Guarda aquí tus capturas con los nombres que aparecen en el README.md
+(1-01-boton-nuevo-juego.png, 1-02-celeste-creado.png, ...).
