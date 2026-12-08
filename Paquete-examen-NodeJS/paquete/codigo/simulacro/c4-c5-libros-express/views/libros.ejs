@@ -1,0 +1,21 @@
+<%- include('partials/cabecera') %>
+  <h1><%= titulo %></h1>
+  <% if (arrayLibros.length > 0) { %>
+    <table>
+      <thead>
+        <tr><th>Título</th><th>Autor</th><th>Año</th></tr>
+      </thead>
+      <tbody>
+        <% arrayLibros.forEach(libro => { %>
+          <tr>
+            <td><%= libro.titulo %></td>
+            <td><%= libro.autor %></td>
+            <td><%= libro.anio %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <p>No hay libros.</p>
+  <% } %>
+<%- include('partials/pie') %>

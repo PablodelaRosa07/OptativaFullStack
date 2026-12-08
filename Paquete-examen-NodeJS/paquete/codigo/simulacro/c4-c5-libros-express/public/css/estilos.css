@@ -1,0 +1,6 @@
+body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+nav { background: #903163; padding: 10px; }
+nav a { color: white; text-decoration: none; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+footer { margin-top: 40px; color: #777; }

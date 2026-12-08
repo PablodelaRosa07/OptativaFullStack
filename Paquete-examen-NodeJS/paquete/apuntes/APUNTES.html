@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apuntes Node.js · 2º DAM</title>
+<style>
+:root{--bg:#fff;--fg:#1f2328;--mut:#656d76;--acc:#903163;--code:#f6f8fa;--bd:#d0d7de}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mut:#9198a1;--acc:#e07cb0;--code:#161b22;--bd:#30363d}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+nav{position:fixed;top:0;left:0;bottom:0;width:290px;overflow:auto;padding:16px;border-right:1px solid var(--bd);background:var(--bg)}
+nav a{display:block;color:var(--fg);text-decoration:none;padding:3px 6px;border-radius:4px;font-size:14px}
+nav a:hover{background:var(--code)}
+nav a.l1{font-weight:700;color:var(--acc);margin-top:10px}
+nav a.l2{padding-left:18px;color:var(--mut)}
+nav input{width:100%;padding:6px 8px;margin-bottom:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{margin-left:290px;padding:24px 40px;max-width:1000px}
+h1{color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:6px;margin-top:48px}
+h2{margin-top:36px;border-bottom:1px solid var(--bd);padding-bottom:4px}
+h3{margin-top:26px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13.5px ui-monospace,Consolas,monospace}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;overflow:auto}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;margin:12px 0;display:block;overflow:auto}
+th,td{border:1px solid var(--bd);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+blockquote{margin:12px 0;padding:6px 14px;border-left:4px solid var(--acc);background:var(--code)}
+hr{border:0;border-top:1px solid var(--bd);margin:30px 0}
+mark{background:#ffe066;color:#000}
+@media(max-width:800px){nav{position:static;width:auto;max-height:200px}main{margin-left:0;padding:16px}}
+@media print{nav{display:none}main{margin:0}}
+</style></head><body>
+<nav><input id="q" placeholder="Filtrar el índice…" oninput="f(this.value)"><a class="l1" href="#u21-introduccion-a-nodejs">U2.1 – Introducción a Node.js</a><a class="l2" href="#1-que-es-nodejs">1. ¿Qué es Node.js?</a><a class="l2" href="#2-modelo-asincrono-y-no-bloqueante">2. Modelo asíncrono y no bloqueante</a><a class="l2" href="#3-el-event-loop">3. El event loop</a><a class="l2" href="#4-caracteristicas-y-usos">4. Características y usos</a><a class="l2" href="#5-instalacion-y-primer-script">5. Instalación y primer script</a><a class="l1" href="#u22-asincronia-modulos-y-npm">U2.2 – Asincronía, módulos y npm</a><a class="l2" href="#1-callbacks-y-sus-problemas">1. Callbacks y sus problemas</a><a class="l2" href="#2-promesas">2. Promesas</a><a class="l2" href="#3-async-await">3. async / await</a><a class="l2" href="#4-modulos-require-e-import">4. Módulos: require e import</a><a class="l2" href="#5-npm-y-packagejson">5. npm y package.json</a><a class="l1" href="#u23-el-core-de-nodejs">U2.3 – El core de Node.js</a><a class="l2" href="#1-el-core-y-su-documentacion">1. El core y su documentación</a><a class="l2" href="#2-objetos-globales">2. Objetos globales</a><a class="l2" href="#3-buffers-y-streams">3. Buffers y streams</a><a class="l2" href="#4-eventos-patron-observador">4. Eventos (patrón observador)</a><a class="l2" href="#5-ejercicio-el-reloj-clase-que-hereda-de-eventemitter">5. Ejercicio: el reloj (clase que hereda de EventEmitter)</a><a class="l1" href="#u24-servidor-http-con-nodejs">U2.4 – Servidor HTTP con Node.js</a><a class="l2" href="#1-http-en-5-minutos">1. HTTP en 5 minutos</a><a class="l2" href="#2-nuestro-primer-servidor">2. Nuestro primer servidor</a><a class="l2" href="#3-servir-ficheros-html">3. Servir ficheros HTML</a><a class="l2" href="#4-rutas-y-el-modulo-path">4. Rutas y el módulo path</a><a class="l2" href="#5-formularios-get-y-post">5. Formularios: GET y POST</a><a class="l1" href="#u25-express-y-vistas-con-ejs">U2.5 – Express y vistas con EJS</a><a class="l2" href="#1-express-primeros-pasos">1. Express: primeros pasos</a><a class="l2" href="#2-rutas-y-ficheros-estaticos">2. Rutas y ficheros estáticos</a><a class="l2" href="#3-middleware-y-pagina-404">3. Middleware y página 404</a><a class="l2" href="#4-vistas-dinamicas-con-ejs">4. Vistas dinámicas con EJS</a><a class="l2" href="#5-plantillas-parciales">5. Plantillas parciales</a><a class="l1" href="#u26-rutas-con-expressrouter">U2.6 – Rutas con express.Router</a><a class="l2" href="#1-organizar-las-rutas">1. Organizar las rutas</a><a class="l2" href="#2-el-panel-de-pokemon-datos-fijos">2. El panel de Pokémon (datos fijos)</a><a class="l2" href="#3-recorrer-datos-en-ejs">3. Recorrer datos en EJS</a><a class="l2" href="#4-bootstrap-en-las-vistas">4. Bootstrap en las vistas</a><a class="l2" href="#practica-resuelta-ampliar-el-panel">Práctica resuelta: ampliar el panel</a><a class="l1" href="#u27-mongodb-y-variables-de-entorno">U2.7 – MongoDB y variables de entorno</a><a class="l2" href="#1-mongodb-y-atlas">1. MongoDB y Atlas</a><a class="l2" href="#2-variables-de-entorno-env">2. Variables de entorno (.env)</a><a class="l2" href="#3-conectar-con-mongoose">3. Conectar con Mongoose</a><a class="l2" href="#4-modelos-y-consultas">4. Modelos y consultas</a><a class="l2" href="#practica-resuelta-personajes-de-mario-bros">Práctica resuelta: personajes de Mario Bros</a><a class="l1" href="#u28-operaciones-crud">U2.8 – Operaciones CRUD</a><a class="l2" href="#1-crud-en-nuestra-aplicacion">1. CRUD en nuestra aplicación</a><a class="l2" href="#2-crear-formulario-y-post">2. Crear: formulario y POST</a><a class="l2" href="#3-ver-un-pokemon-rutas-con-parametros">3. Ver un Pokémon: rutas con parámetros</a><a class="l2" href="#4-eliminar-delete-con-fetch">4. Eliminar: DELETE con fetch</a><a class="l2" href="#5-editar-put-con-fetch">5. Editar: PUT con fetch</a><a class="l2" href="#practica-resuelta-mejorar-el-crud">Práctica resuelta: mejorar el CRUD</a><a class="l1" href="#chuleta-rapida-repaso-de-ultima-hora">CHULETA RÁPIDA (repaso de última hora)</a><a class="l2" href="#conceptos-que-suelen-caer">Conceptos que suelen caer</a><a class="l2" href="#plantilla-minima-de-proyecto-express-mongoose-ejs">Plantilla mínima de proyecto Express + Mongoose + EJS</a><a class="l2" href="#comandos">Comandos</a><a class="l2" href="#errores-y-su-causa-los-mas-preguntados">Errores y su causa (los más preguntados)</a><a class="l1" href="#simulacro-de-examen-con-soluciones">SIMULACRO DE EXAMEN (con soluciones)</a><a class="l2" href="#parte-a-teoria-tipo-test-respuesta-corta">Parte A · Teoría (tipo test / respuesta corta)</a><a class="l2" href="#parte-b-predice-la-salida">Parte B · Predice la salida</a><a class="l2" href="#parte-c-ejercicios-practicos">Parte C · Ejercicios prácticos</a><a class="l2" href="#parte-d-preguntas-de-encuentra-el-fallo">Parte D · Preguntas de "encuentra el fallo"</a></nav>
+<main><h1 id="u21-introduccion-a-nodejs">U2.1 – Introducción a Node.js</h1>
+<h2 id="1-que-es-nodejs">1. ¿Qué es Node.js?</h2>
+<ul>
+<li><strong>Entorno de ejecución (runtime) de JavaScript fuera del navegador.</strong></li>
+<li>Coge el motor <strong>V8</strong> de Chrome (escrito en <strong>C++</strong>) y lo "saca" del navegador para ejecutar JS en un ordenador o servidor.</li>
+<li>Modelo <strong>asíncrono, no bloqueante y orientado a eventos</strong> → ideal para aplicaciones de red rápidas y escalables.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Usa JavaScript?</td>
+<td>Sí (y TypeScript)</td>
+</tr>
+<tr>
+<td>¿Es backend?</td>
+<td>Sí, su uso principal, pero también sirve para herramientas</td>
+</tr>
+<tr>
+<td>¿Es un framework?</td>
+<td><strong>No</strong>. Es un <strong>entorno de ejecución (runtime)</strong></td>
+</tr>
+<tr>
+<td>¿Es una librería?</td>
+<td><strong>No</strong>, aunque trae muchas incluidas (su <em>core</em>)</td>
+</tr>
+<tr>
+<td>¿Qué es V8?</td>
+<td>Motor de JavaScript de Google Chrome, escrito en C++</td>
+</tr>
+<tr>
+<td>¿Para qué sirve?</td>
+<td>Servidores web, APIs, chats en tiempo real, herramientas, scripts</td>
+</tr>
+</tbody>
+</table>
+<h3 id="navegador-vs-nodejs">Navegador vs Node.js</h3>
+<table>
+<thead>
+<tr>
+<th>JS en el NAVEGADOR</th>
+<th>JS en NODE.JS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome, Firefox…</td>
+<td>Tu ordenador o un servidor</td>
+</tr>
+<tr>
+<td>Motor V8</td>
+<td>Motor V8</td>
+</tr>
+<tr>
+<td><code>window</code>, <code>document</code> (DOM)</td>
+<td><code>fs</code> (ficheros), <code>http</code> (red), <code>process</code>, <code>os</code>, <code>path</code>…</td>
+</tr>
+<tr>
+<td><code>fetch</code>, <code>localStorage</code></td>
+<td><strong>NO hay DOM ni <code>window</code></strong></td>
+</tr>
+<tr>
+<td>NO puede leer tus ficheros</td>
+<td>Sí puede leer ficheros</td>
+</tr>
+</tbody>
+</table>
+<h3 id="que-aporta-cada-cosa">Qué aporta cada cosa</h3>
+<ul>
+<li><strong>V8</strong>: sintaxis del lenguaje (variables, funciones, clases…) y un compilador que traduce JS a código máquina.</li>
+<li><strong>Node.js</strong>: acceso al exterior (ficheros, red, procesos, SO), librería estándar (el <em>core</em>: fs, http, path, events…) y utilidades (npm, depurador, REPL).</li>
+</ul>
+<h3 id="datos">Datos</h3>
+<ul>
+<li>Creado en <strong>2009</strong> por <strong>Ryan Dahl</strong>. Hoy lo mantiene la <strong>OpenJS Foundation</strong>.</li>
+<li>Multiplataforma (Windows, Linux, macOS). Open source y gratuito.</li>
+<li><strong>npm</strong>: el mayor registro de paquetes del mundo.</li>
+<li>Lo usan Netflix, PayPal, LinkedIn, Uber, NASA…</li>
+</ul>
+<h2 id="2-modelo-asincrono-y-no-bloqueante">2. Modelo asíncrono y no bloqueante</h2>
+<h3 id="paralelismo-vs-concurrencia">Paralelismo vs concurrencia</h3>
+<ul>
+<li><strong>Paralelismo</strong>: varios trabajadores (hilos), cada uno con su tarea, <strong>a la vez</strong>.</li>
+<li><strong>Concurrencia</strong>: <strong>un solo</strong> trabajador que <strong>alterna</strong> entre varias tareas.</li>
+<li><strong>Node.js es concurrente (un hilo que alterna), NO paralelo.</strong></li>
+</ul>
+<h3 id="la-analogia-del-camarero">La analogía del camarero</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Clientes</th>
+<th>Camarero (Node.js)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forma de trabajar</td>
+<td><strong>Bloqueante</strong>: un plato detrás de otro</td>
+<td><strong>No bloqueante</strong>: no espera a nadie</td>
+</tr>
+<tr>
+<td>Sincronía</td>
+<td>Síncronos</td>
+<td><strong>Asíncrono</strong></td>
+</tr>
+<tr>
+<td>Varias tareas</td>
+<td>En paralelo (cada uno la suya)</td>
+<td><strong>Concurrente</strong> (alterna entre mesas)</td>
+</tr>
+</tbody>
+</table>
+<p>El camarero te da la carta y no se queda esperando: atiende otra mesa y vuelve cuando estás listo.</p>
+<h3 id="codigo-bloqueante-sincrono">Código bloqueante (síncrono)</h3>
+<pre><code class="language-js">const fs = require('fs')
+console.log('1. Antes de leer el fichero')
+const texto = fs.readFileSync('archivo.txt', 'utf8')   // Node se PARA aquí
+console.log('2. Contenido:', texto.trim())
+console.log('3. Después de leer el fichero')
+</code></pre>
+<p>Salida: <code>1, 2, 3</code> (mismo orden que el código). <strong>"Sync" = síncrono.</strong></p>
+<h3 id="codigo-no-bloqueante-asincrono">Código no bloqueante (asíncrono)</h3>
+<pre><code class="language-js">const fs = require('fs')
+console.log('1. Antes de leer el fichero')
+fs.readFile('archivo.txt', 'utf8', (err, texto) =&gt; {
+  if (err) return console.error(err.message)
+  console.log('3. Contenido:', texto.trim())
+})
+console.log('2. Pedida la lectura (no espero)')
+</code></pre>
+<p>Salida: <code>1, 2, 3</code> donde el <strong>3 (contenido) sale después del 2</strong>: Node no esperó.</p>
+<h3 id="que-ha-pasado-4-pasos">¿Qué ha pasado? (4 pasos)</h3>
+<ol>
+<li>Pido leer el fichero.</li>
+<li>Node sigue con lo siguiente.</li>
+<li>El <strong>SO</strong> lee el fichero.</li>
+<li>Se ejecuta el <strong>callback</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Callback</strong>: función que se pasa como argumento a otra para que la ejecute más tarde. Ejemplo ya conocido del DOM: <code>boton.addEventListener('click', () =&gt; {...})</code>.</p>
+</blockquote>
+<h2 id="3-el-event-loop">3. El event loop</h2>
+<ul>
+<li>Node ejecuta tu JS en <strong>un único hilo principal (single thread)</strong>.</li>
+<li>Ejecutar código JS: de una en una. <strong>Esperar</strong> ficheros, red o BD: <strong>se delega al sistema</strong> y, al terminar, vuelve como callback.</li>
+<li>Quien lo organiza: el <strong>event loop (bucle de eventos)</strong>.</li>
+</ul>
+<h3 id="piezas">Piezas</h3>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pila de llamadas (call stack)</strong></td>
+<td>Aquí se ejecuta tu código JS, línea a línea</td>
+</tr>
+<tr>
+<td><strong>APIs de Node</strong></td>
+<td>fs, red, temporizadores… (trabajan "por detrás")</td>
+</tr>
+<tr>
+<td><strong>Cola de callbacks</strong></td>
+<td>Callbacks listos para ejecutarse</td>
+</tr>
+<tr>
+<td><strong>Event loop</strong></td>
+<td>Repite sin parar: <em>¿está la pila vacía? → saco el siguiente callback de la cola y lo meto en la pila</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ejemplo-clasico">Ejemplo clásico</h3>
+<pre><code class="language-js">console.log('A. Inicio')
+setTimeout(() =&gt; { console.log('C. Timeout de 0 ms') }, 0)
+console.log('B. Fin del código síncrono')
+</code></pre>
+<p>Salida: <strong>A, B, C</strong>. Aunque el temporizador sea 0 ms, su callback va a la cola y <strong>espera a que la pila quede vacía</strong>.</p>
+<h3 id="practica-adivina-el-orden">Práctica: adivina el orden</h3>
+<pre><code class="language-js">const fs = require('fs')
+console.log('1')
+setTimeout(() =&gt; console.log('2'), 0)
+fs.readFile(__filename, () =&gt; { console.log('3') })
+console.log('4')
+</code></pre>
+<ul>
+<li>Primero todo lo síncrono: <strong>1 y 4</strong>.</li>
+<li>Después los callbacks. <strong>Salida típica: <code>1, 4, 2, 3</code></strong> (el timeout de 0 ms suele salir antes de que termine la lectura del fichero, que tiene que ir al disco).</li>
+</ul>
+<h2 id="4-caracteristicas-y-usos">4. Características y usos</h2>
+<ul>
+<li><strong>Asíncrono</strong>, <strong>orientado a eventos</strong>, <strong>un solo hilo</strong>, <strong>JS en todo el stack</strong> (mismo lenguaje en front, back y BD con JSON), <strong>npm</strong>, <strong>rápido</strong> (V8).</li>
+<li>Usos: <strong>APIs y backend</strong> (Express), <strong>tiempo real</strong> (chats, notificaciones, juegos), <strong>herramientas</strong> (npm, tsc, Angular CLI, Vite), <strong>scripts</strong> (automatizar tareas).</li>
+<li><strong>¿Cuándo NO usarlo?</strong> Cálculo intensivo (procesar vídeo, cálculo científico): <strong>bloquearía el único hilo</strong>.</li>
+</ul>
+<h3 id="js-en-el-front-vs-en-el-back">JS en el front vs en el back</h3>
+<table>
+<thead>
+<tr>
+<th>FRONT (navegador)</th>
+<th>BACK (Node.js)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El SO no importa</td>
+<td>Llamadas al SO (ficheros, procesos)</td>
+</tr>
+<tr>
+<td>Poca entrada/salida</td>
+<td>Mucha entrada/salida (red, disco, BD)</td>
+</tr>
+<tr>
+<td>Un único usuario</td>
+<td>Muchos usuarios a la vez, con permisos</td>
+</tr>
+<tr>
+<td><code>window</code>, <code>document</code></td>
+<td>Puertos, servidores, peticiones y respuestas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stack-mean">Stack MEAN</h3>
+<p><strong>M</strong>ongoDB (BD) · <strong>E</strong>xpress (API REST) · <strong>A</strong>ngular (frontend) · <strong>N</strong>ode.js. Comunicación: Angular ↔ Express por <strong>HTTP + JSON</strong>; Express ↔ MongoDB por <strong>Mongoose</strong>.</p>
+<h2 id="5-instalacion-y-primer-script">5. Instalación y primer script</h2>
+<ul>
+<li>Descargar de nodejs.org la versión <strong>LTS</strong> (soporte a largo plazo). <strong>npm se instala con Node.</strong></li>
+<li>Comprobar: <code>node -v</code> y <code>npm -v</code> (en terminal nueva).</li>
+<li>Ejecutar: <code>node nombre-fichero.js</code>. Parar un programa que no termina: <strong>Ctrl + C</strong>.</li>
+<li><code>node</code> solo → consola interactiva <strong>REPL</strong>. Salir con <code>.exit</code>.</li>
+<li><code>process.version</code> → versión de Node.</li>
+</ul>
+<pre><code class="language-js">console.log('Hola mundo desde Node.js')
+console.log('Versión:', process.version)
+</code></pre>
+<h3 id="problemas-tipicos-en-windows">Problemas típicos en Windows</h3>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"la ejecución de scripts está deshabilitada" (PowerShell, npm/nodemon)</td>
+<td><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></td>
+</tr>
+<tr>
+<td>Error de permisos al instalar</td>
+<td>Dar <strong>Control total</strong> a tu usuario en <code>C:\Users\USUARIO\AppData\Local\Temp</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="resumen-u21">Resumen U2.1</h3>
+<ol>
+<li>Node = entorno de ejecución de JS fuera del navegador (V8).</li>
+<li>No hay DOM, sí ficheros, red y sistema.</li>
+<li>Asíncrono y no bloqueante: no espera, sigue y vuelve con un callback.</li>
+<li>Un solo hilo + event loop = <strong>concurrencia sin paralelismo</strong>.</li>
+<li><code>node fichero.js</code> / <code>Ctrl + C</code>.</li>
+<li>Base del stack MEAN.</li>
+</ol>
+<hr />
+<h1 id="u22-asincronia-modulos-y-npm">U2.2 – Asincronía, módulos y npm</h1>
+<h2 id="1-callbacks-y-sus-problemas">1. Callbacks y sus problemas</h2>
+<ul>
+<li>Callback con convención <strong>error primero</strong>: <code>(err, datos) =&gt; {...}</code>. Si <code>err</code> tiene valor, algo falló: <strong>hay que comprobarlo siempre</strong>.</li>
+</ul>
+<pre><code class="language-js">fs.readFile('a.txt', 'utf8', (err, texto) =&gt; {
+  if (err) { return console.error('Error:', err.message) }
+  console.log(texto)
+})
+</code></pre>
+<h3 id="callback-hell">Callback hell</h3>
+<p>Hacer tareas en orden = callback dentro de callback dentro de callback → pirámide hacia la derecha, difícil de leer.</p>
+<pre><code class="language-js">fs.readFile('a.txt', 'utf8', (err, a) =&gt; {
+  if (err) return console.error(err)
+  fs.readFile('b.txt', 'utf8', (err, b) =&gt; {
+    if (err) return console.error(err)
+    fs.readFile('c.txt', 'utf8', (err, c) =&gt; {
+      if (err) return console.error(err)
+      console.log(a.trim(), b.trim(), c.trim())
+    })
+  })
+})
+</code></pre>
+<p><strong>Mejora parcial</strong>: funciones con nombre (<code>leerA</code>, <code>leerB</code>, <code>mostrar</code>) evitan la pirámide, pero sigue siendo difícil seguir el orden. <strong>Solución moderna: promesas.</strong></p>
+<h2 id="2-promesas">2. Promesas</h2>
+<ul>
+<li>Objeto que representa un resultado que <strong>llegará en el futuro</strong>.</li>
+<li>Estados: <strong>pendiente (pending)</strong> → <strong>cumplida</strong> (<code>resolve(valor)</code> → <code>.then()</code>) o <strong>rechazada</strong> (<code>reject(error)</code> → <code>.catch()</code>). Solo cambia <strong>una vez</strong>.</li>
+<li>Analogía: el <strong>ticket de comida rápida</strong>.</li>
+</ul>
+<pre><code class="language-js">const fs = require('fs/promises')
+fs.readFile('a.txt', 'utf8')
+  .then((a) =&gt; { console.log('Leído a:', a.trim()); return fs.readFile('b.txt', 'utf8') })
+  .then((b) =&gt; console.log('Leído b:', b.trim()))
+  .catch((err) =&gt; console.error('Error:', err.message))
+</code></pre>
+<ul>
+<li><code>.then(fn)</code>: cuando se cumple; si devuelve otra promesa, <strong>se encadenan</strong>.</li>
+<li><code>.catch(fn)</code>: recoge el error de <strong>cualquier paso</strong> de la cadena.</li>
+<li><code>require('fs/promises')</code> → versión con promesas de <code>fs</code>.</li>
+</ul>
+<h3 id="crear-una-promesa">Crear una promesa</h3>
+<pre><code class="language-js">function esperar(ms) {
+  return new Promise((resolve) =&gt; {
+    setTimeout(() =&gt; resolve(`Pasaron ${ms} ms`), ms)
+  })
+}
+async function main() {
+  console.log('Empiezo')
+  console.log(await esperar(1000))
+  const r = await Promise.all([esperar(300), esperar(200)])   // varias a la vez
+  console.log(r)   // [ 'Pasaron 300 ms', 'Pasaron 200 ms' ]
+}
+main()
+</code></pre>
+<ul>
+<li><code>new Promise((resolve, reject) =&gt; ...)</code>: <code>resolve</code> si va bien, <code>reject</code> si falla.</li>
+<li><strong><code>Promise.all([...])</code></strong> espera a todas (en paralelo) y devuelve un array de resultados en el mismo orden.</li>
+</ul>
+<h2 id="3-async-await">3. async / await</h2>
+<pre><code class="language-js">const fs = require('fs/promises')
+async function leerTodo() {
+  try {
+    const a = await fs.readFile('a.txt', 'utf8')
+    const b = await fs.readFile('b.txt', 'utf8')
+    const c = await fs.readFile('c.txt', 'utf8')
+    console.log(a.trim(), b.trim(), c.trim())
+  } catch (err) {
+    console.error('Error:', err.message)
+  }
+}
+leerTodo()
+</code></pre>
+<ul>
+<li><code>async</code> delante de una función → <strong>devuelve una promesa</strong>.</li>
+<li><code>await</code> → espera a que la promesa se cumpla y da su valor. (Solo dentro de funciones <code>async</code>.)</li>
+<li>Errores con <strong>try / catch</strong> (como en Java).</li>
+</ul>
+<h3 id="tres-formas-de-hacer-lo-mismo">Tres formas de hacer lo mismo</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Callbacks</th>
+<th>Promesas</th>
+<th>async / await</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legibilidad</td>
+<td>Baja (pirámide)</td>
+<td>Media</td>
+<td><strong>Alta</strong></td>
+</tr>
+<tr>
+<td>Errores</td>
+<td>En cada callback (<code>if (err)</code>)</td>
+<td>Un <code>.catch()</code></td>
+<td><code>try / catch</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="practica-unir-tres-ficheros-solucion">Práctica: unir tres ficheros (solución)</h3>
+<pre><code class="language-js">const fs = require('fs/promises')
+async function unir() {
+  try {
+    const a = await fs.readFile('a.txt', 'utf8')
+    const b = await fs.readFile('b.txt', 'utf8')
+    const c = await fs.readFile('c.txt', 'utf8')
+    await fs.writeFile('todo.txt', a + b + c)
+    console.log('todo.txt creado correctamente')
+  } catch (err) { console.error('Error:', err.message) }
+}
+unir()
+</code></pre>
+<p>Extra con <code>Promise.all</code>: <code>const [a, b, c] = await Promise.all([fs.readFile('a.txt','utf8'), ...])</code>. Si falta <code>b.txt</code> → el <code>catch</code> muestra el error (<code>ENOENT</code>).</p>
+<h2 id="4-modulos-require-e-import">4. Módulos: require e import</h2>
+<ul>
+<li><strong>Cada fichero <code>.js</code> es un módulo</strong>: sus variables son privadas salvo que las exportemos.</li>
+<li>3 tipos: <strong>del core</strong> (<code>require('fs')</code>), <strong>propios</strong> (<code>require('./datos')</code>, ruta con <code>./</code> o <code>../</code>), <strong>de terceros</strong> (<code>require('express')</code>, instalados con npm en <code>node_modules</code>).</li>
+</ul>
+<h3 id="commonjs-el-que-usamos-en-el-curso">CommonJS (el que usamos en el curso)</h3>
+<pre><code class="language-js">// datos.js
+const nombre = 'Jesús Doña'
+function saludar() { return `Hola, soy ${nombre}` }
+module.exports = { nombre, saludar }
+
+// app.js
+const datos = require('./datos')        // sin .js
+const { saludar } = require('./datos')  // desestructuración
+</code></pre>
+<h3 id="modulos-es-como-angulartypescript">Módulos ES (como Angular/TypeScript)</h3>
+<pre><code class="language-js">// datos.mjs
+export const nombre = 'Ana García'
+export function saludar() { return `Hola, soy ${nombre}` }
+export default { curso: '2º DAM' }
+
+// app.mjs
+import config, { nombre, saludar } from './datos.mjs'
+</code></pre>
+<p>Para usarlos en Node: extensión <strong><code>.mjs</code></strong> o <strong><code>"type": "module"</code></strong> en <code>package.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CommonJS</th>
+<th>Módulos ES</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exportar</td>
+<td><code>module.exports = { a, b }</code></td>
+<td><code>export const a = …</code></td>
+</tr>
+<tr>
+<td>Importar</td>
+<td><code>const { a } = require('./x')</code></td>
+<td><code>import { a } from './x.js'</code></td>
+</tr>
+<tr>
+<td>Extensión</td>
+<td>Opcional</td>
+<td><strong>Obligatoria</strong> (<code>./x.js</code>)</td>
+</tr>
+<tr>
+<td>Dónde</td>
+<td>Node + Express (este curso)</td>
+<td>TypeScript y Angular</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-npm-y-packagejson">5. npm y package.json</h2>
+<ul>
+<li><strong>npm (Node Package Manager)</strong>: gestor de paquetes. Viene con Node. Registro: npmjs.com. No hace falta cuenta para instalar.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm init -y</code></td>
+<td>Crear <code>package.json</code></td>
+</tr>
+<tr>
+<td><code>npm install x</code> (<code>npm i x</code>)</td>
+<td>Instalar</td>
+</tr>
+<tr>
+<td><code>npm uninstall x</code></td>
+<td>Desinstalar</td>
+</tr>
+<tr>
+<td><code>npm install</code></td>
+<td>Instalar todo lo del <code>package.json</code></td>
+</tr>
+<tr>
+<td><code>npm run dev</code></td>
+<td>Ejecutar un script</td>
+</tr>
+</tbody>
+</table>
+<h3 id="packagejson">package.json</h3>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;npm-demo&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;main&quot;: &quot;index.js&quot;,
+  &quot;scripts&quot;: { &quot;test&quot;: &quot;echo \&quot;Error\&quot; &amp;&amp; exit 1&quot; },
+  &quot;license&quot;: &quot;ISC&quot;,
+  &quot;dependencies&quot;: { &quot;cowsay&quot;: &quot;^1.6.0&quot; }
+}
+</code></pre>
+<ul>
+<li>Es la "ficha" del proyecto: nombre, versión, scripts y dependencias.</li>
+<li><code>dependencies</code> se rellena sola al instalar.</li>
+<li><strong><code>^1.6.0</code></strong> = "versión 1.6.0 o una 1.x más moderna".</li>
+<li>Al instalar aparecen <strong><code>node_modules/</code></strong> (código de los paquetes) y <strong><code>package-lock.json</code></strong> (versiones exactas).</li>
+</ul>
+<h3 id="local-global-y-npx">Local, global y npx</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Comando</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Local</strong> (lo normal)</td>
+<td><code>npm install express</code></td>
+<td>Va a <code>node_modules</code> del proyecto y se anota en <code>package.json</code></td>
+</tr>
+<tr>
+<td><strong>Global</strong> (<code>-g</code>)</td>
+<td><code>npm install -g typescript</code></td>
+<td>Solo para herramientas de consola (<code>tsc</code>, <code>ng</code>)</td>
+</tr>
+<tr>
+<td><strong>npx</strong></td>
+<td><code>npx cowsay hola</code></td>
+<td>Ejecuta sin instalar globalmente</td>
+</tr>
+</tbody>
+</table>
+<p>Desinstalar: <code>npm uninstall paquete</code> (global: <code>npm uninstall -g paquete</code>).</p>
+<h3 id="scripts-de-npm">Scripts de npm</h3>
+<pre><code class="language-json">&quot;scripts&quot;: { &quot;start&quot;: &quot;node app.js&quot;, &quot;dev&quot;: &quot;node --watch app.js&quot; }
+</code></pre>
+<ul>
+<li><code>npm start</code> → <code>node app.js</code> (<code>start</code> se puede escribir sin <code>run</code>).</li>
+<li><code>npm run dev</code> → <code>node --watch app.js</code> (hay que usar <code>run</code> en el resto de scripts).</li>
+<li><strong><code>--watch</code></strong> reinicia al guardar. Viene incluido en Node (ya no hace falta nodemon).</li>
+</ul>
+<h3 id="node_modules-no-se-sube-a-github">node_modules NO se sube a GitHub</h3>
+<p><code>.gitignore</code>:</p>
+<pre><code>node_modules
+.env
+</code></pre>
+<p><code>node_modules</code> pesa cientos de MB y se regenera con <code>npm install</code> gracias al <code>package.json</code>.</p>
+<h3 id="practica-primer-proyecto-npm">Práctica: primer proyecto npm</h3>
+<ol>
+<li><code>mkdir npm-demo</code>, <code>npm init -y</code></li>
+<li><code>npm install cowsay</code> y crear <code>vaca.js</code> (<code>const cowsay = require('cowsay'); console.log(cowsay.say({ text: '¡Hola 2º DAM!' }))</code>)</li>
+<li>Script <code>"start": "node vaca.js"</code> → <code>npm start</code></li>
+<li><code>.gitignore</code> con <code>node_modules</code></li>
+<li>Borrar <code>node_modules</code>, <code>npm install</code>, probar de nuevo.</li>
+</ol>
+<h3 id="resumen-u22">Resumen U2.2</h3>
+<ol>
+<li>Callbacks anidados = callback hell. 2. Promesa = resultado futuro (<code>then</code>/<code>catch</code>). 3. <code>async/await</code> = forma moderna; <code>try/catch</code>. 4. <code>module.exports</code> + <code>require</code>. 5. <code>npm install</code> añade dependencias. 6. <code>node_modules</code> va en <code>.gitignore</code>.</li>
+</ol>
+<hr />
+<h1 id="u23-el-core-de-nodejs">U2.3 – El core de Node.js</h1>
+<h2 id="1-el-core-y-su-documentacion">1. El core y su documentación</h2>
+<ul>
+<li>Módulos incluidos en Node: <strong>no se instalan con npm</strong>. Se importan con <code>require('nombre')</code>.</li>
+<li>Documentación: <strong>nodejs.org/api</strong>. Cada módulo indica su <strong>nivel de estabilidad</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 · Deprecated</td>
+<td>Obsoleto: no usar</td>
+</tr>
+<tr>
+<td>1 · Experimental</td>
+<td>Puede cambiar</td>
+</tr>
+<tr>
+<td>2 · Stable</td>
+<td>Estable: se puede usar</td>
+</tr>
+<tr>
+<td>3 · Legacy</td>
+<td>Se mantiene, pero hay alternativas mejores</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fs</code></td>
+<td>Ficheros y carpetas</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>Rutas de ficheros</td>
+</tr>
+<tr>
+<td><code>http</code></td>
+<td>Servidores web</td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>Emisores de eventos</td>
+</tr>
+<tr>
+<td><code>os</code></td>
+<td>Info del sistema operativo</td>
+</tr>
+<tr>
+<td><code>crypto</code></td>
+<td>Cifrado y hashes</td>
+</tr>
+<tr>
+<td><code>process</code></td>
+<td>El proceso actual (<strong>global</strong>, sin <code>require</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="leer-la-documentacion">Leer la documentación</h3>
+<p><code>fs.readFile(path[, options], callback)</code> → <code>path</code> obligatorio · <strong><code>[, options]</code> entre corchetes = OPCIONAL</strong> · <code>callback</code> obligatorio <code>(err, data)</code>. Antes de copiar código de Internet, mira si el método está <strong>Deprecated</strong>.</p>
+<h3 id="fs-ficheros">fs (ficheros)</h3>
+<pre><code class="language-js">const fs = require('fs')
+fs.mkdirSync('datos', { recursive: true })      // crear carpeta
+fs.writeFileSync('datos/notas.txt', 'Ana 7\n')  // crea o SOBRESCRIBE
+fs.appendFileSync('datos/notas.txt', 'Luis 5\n')// añade al final
+console.log(fs.readFileSync('datos/notas.txt', 'utf8'))
+console.log(fs.readdirSync('datos'))            // [ 'notas.txt' ]
+console.log(fs.existsSync('datos/otro.txt'))    // false
+</code></pre>
+<p><strong>Sin <code>'utf8'</code>, <code>readFileSync</code> devuelve un Buffer, no texto.</strong></p>
+<h3 id="path-rutas">path (rutas)</h3>
+<pre><code class="language-js">const path = require('path')
+const ruta = path.join(__dirname, 'datos', 'notas.txt')
+path.basename(ruta)  // notas.txt
+path.extname(ruta)   // .txt
+path.dirname(ruta)   // carpeta
+</code></pre>
+<p><code>join</code> une con el separador correcto (<code>\</code> en Windows, <code>/</code> en Linux). <code>path</code> <strong>no comprueba si el fichero existe</strong>. En Express: <code>path.join(__dirname, 'public')</code>.</p>
+<h3 id="http-servidores">http (servidores)</h3>
+<pre><code class="language-js">const http = require('http')
+const servidor = http.createServer((req, res) =&gt; {
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
+  res.end(`&lt;h1&gt;Hola&lt;/h1&gt;&lt;p&gt;Has pedido: ${req.url}&lt;/p&gt;`)
+})
+servidor.listen(3000, () =&gt; console.log('Servidor en http://localhost:3000'))
+</code></pre>
+<p>La función de <code>createServer</code> se ejecuta <strong>en cada petición</strong>. Express está construido sobre este módulo.</p>
+<h3 id="events">events</h3>
+<pre><code class="language-js">const EventEmitter = require('events')
+const tienda = new EventEmitter()
+tienda.on('pedido', (p) =&gt; console.log(`Enviar email: pedido de ${p.producto}`))
+tienda.on('pedido', (p) =&gt; console.log(`Restar ${p.cantidad} del stock`))
+tienda.emit('pedido', { producto: 'teclado', cantidad: 2 })
+</code></pre>
+<p>Un <code>emit</code> dispara <strong>todos</strong> los oyentes. Quien emite no sabe quién escucha: <strong>código desacoplado</strong>.</p>
+<h3 id="os">os</h3>
+<pre><code class="language-js">const os = require('os')
+const gb = (bytes) =&gt; (bytes / 1024 ** 3).toFixed(1)
+os.userInfo().username; os.type(); os.release(); os.cpus().length
+gb(os.totalmem()); gb(os.freemem()); os.EOL
+</code></pre>
+<p><code>os.EOL</code>: salto de línea del sistema (<code>\r\n</code> Windows, <code>\n</code> Linux).</p>
+<h3 id="crypto">crypto</h3>
+<pre><code class="language-js">const crypto = require('crypto')
+crypto.randomUUID()                                          // id único
+crypto.createHash('sha256').update('1234').digest('hex')     // hash
+crypto.randomInt(1, 7)                                       // dado: 1 a 6
+</code></pre>
+<p>Contraseñas: mejor <strong>bcrypt</strong> o <code>crypto.scrypt</code>.</p>
+<h3 id="process">process</h3>
+<pre><code class="language-js">const [nombre] = process.argv.slice(2)       // datos al ejecutar
+if (!nombre) { console.error('Uso: node core-saludo.js &lt;nombre&gt;'); process.exit(1) }
+const puerto = process.env.PORT || 3000      // así recibe el puerto Render
+</code></pre>
+<ul>
+<li><code>process.argv</code>: argumentos (<strong>llegan como texto</strong>; los 2 primeros son <code>node</code> y el script, por eso <code>slice(2)</code>).</li>
+<li><code>process.env</code>: variables de entorno. <code>process.exit(1)</code>: termina con <strong>error</strong> (0 = ok).</li>
+<li><code>process.pid</code>, <code>.version</code>, <code>.platform</code>, <code>.arch</code>, <code>.cwd()</code>, <code>.uptime()</code>.</li>
+</ul>
+<h2 id="2-objetos-globales">2. Objetos globales</h2>
+<table>
+<thead>
+<tr>
+<th>Global</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>console</code></td>
+<td>log, error, table, time…</td>
+</tr>
+<tr>
+<td><code>process</code></td>
+<td>Info y control del proceso</td>
+</tr>
+<tr>
+<td><code>__dirname</code></td>
+<td>Carpeta del fichero actual</td>
+</tr>
+<tr>
+<td><code>__filename</code></td>
+<td>Ruta completa del fichero actual</td>
+</tr>
+<tr>
+<td><code>setTimeout</code> / <code>setInterval</code></td>
+<td>Temporizadores (y sus <code>clear…</code>)</td>
+</tr>
+<tr>
+<td><code>require</code> / <code>module</code></td>
+<td>Sistema de módulos CommonJS</td>
+</tr>
+<tr>
+<td><code>Buffer</code></td>
+<td>Datos binarios</td>
+</tr>
+<tr>
+<td><code>globalThis</code></td>
+<td>Objeto global (en el navegador sería <code>window</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>En Node <strong>no existe <code>window</code></strong>; es <code>globalThis</code>.</li>
+<li>Las variables de un fichero <strong>no son globales</strong> (cada fichero es un módulo). Crear globales propias: mala práctica.</li>
+</ul>
+<h3 id="console">console</h3>
+<pre><code class="language-js">console.table(alumnos)          // array/objetos como tabla
+console.error('Error...')       // salida de errores
+console.warn('Aviso')
+console.time('bucle'); /* ... */ console.timeEnd('bucle')   // mide tiempo (misma etiqueta)
+</code></pre>
+<h3 id="__dirname-__filename-cwd">__dirname, __filename, cwd</h3>
+<ul>
+<li><code>__dirname</code>: carpeta donde está el fichero. <code>__filename</code>: ruta completa.</li>
+<li><strong><code>process.cwd()</code></strong>: carpeta <strong>desde la que se ejecuta <code>node</code></strong> (puede ser distinta).</li>
+<li>Con <code>path.join(__dirname, ...)</code> la ruta funciona se lance desde donde se lance.</li>
+</ul>
+<h3 id="temporizadores">Temporizadores</h3>
+<pre><code class="language-js">let segundos = 3
+const intervalo = setInterval(() =&gt; {
+  console.log(segundos); segundos--
+  if (segundos === 0) { clearInterval(intervalo); console.log('¡Despegue!') }
+}, 1000)
+const aviso = setTimeout(() =&gt; console.log('Nunca sale'), 5000)
+clearTimeout(aviso)
+</code></pre>
+<p><code>setTimeout</code>: una vez tras X ms. <code>setInterval</code>: repite cada X ms. Devuelven un id para cancelar. <strong>Un <code>setInterval</code> activo impide que el programa termine</strong> → <code>Ctrl + C</code>.</p>
+<h3 id="require-y-module-cache">require y module (caché)</h3>
+<p>Un módulo <strong>se ejecuta una sola vez</strong>; después se reutiliza desde la <strong>caché</strong>: dos <code>require('./contador')</code> devuelven <strong>el mismo objeto</strong> (<code>a === b</code> → <code>true</code>).</p>
+<h3 id="globalthis">globalThis</h3>
+<p><code>typeof window</code> → <code>'undefined'</code> en Node. <code>globalThis.setTimeout === setTimeout</code> → <code>true</code>. <code>const curso = ...</code> <strong>no</strong> cuelga de <code>globalThis</code>.</p>
+<h3 id="leer-errores">Leer errores</h3>
+<p><code>ReferenceError: DAW is not defined</code> → el error indica <strong>fichero:línea</strong> y marca con <code>^</code> la columna.</p>
+<h3 id="ejercicio-1-resuelto-ficha-del-equipo">Ejercicio 1 resuelto: ficha del equipo</h3>
+<pre><code class="language-js">const os = require('os'), path = require('path'), fs = require('fs'), crypto = require('crypto')
+const ruta = path.join(__dirname, 'ficha.txt')
+const texto =
+  `Id: ${crypto.randomUUID()}\n` +
+  `Usuario: ${os.userInfo().username}\n` +
+  `Sistema: ${os.type()}\n` +
+  `CPUs: ${os.cpus().length}\n`
+fs.writeFileSync(ruta, texto)
+console.log(fs.readFileSync(ruta, 'utf8'))
+</code></pre>
+<h3 id="ejercicio-2-resuelto-calculadora">Ejercicio 2 resuelto: calculadora</h3>
+<pre><code class="language-js">const [a, b] = process.argv.slice(2).map(Number)
+if (isNaN(a) || isNaN(b)) { console.error('Uso: node calc.js &lt;num1&gt; &lt;num2&gt;'); process.exit(1) }
+console.time('cálculo')
+console.table({ suma: a + b, resta: a - b, producto: a * b, division: a / b })
+console.timeEnd('cálculo')
+</code></pre>
+<p><code>Number(undefined)</code> es <code>NaN</code> → <code>isNaN</code> detecta si falta o no es número.</p>
+<h2 id="3-buffers-y-streams">3. Buffers y streams</h2>
+<h3 id="buffer">Buffer</h3>
+<ul>
+<li>Tira de <strong>bytes</strong> de <strong>tamaño fijo</strong> (como un array de 0–255). Se crean con <strong><code>Buffer.alloc(n)</code></strong> (a ceros) o <strong><code>Buffer.from('hola')</code></strong>. <strong><code>new Buffer()</code> está obsoleto.</strong></li>
+</ul>
+<pre><code class="language-js">const buf = Buffer.alloc(26)
+for (let i = 0; i &lt; buf.length; i++) buf[i] = 97 + i    // 97 = 'a' en ASCII
+console.log(buf.toString('ascii'))      // abcdefghijklmnopqrstuvwxyz
+const texto = '½ + ¼ = ¾'
+texto.length                 // 9 caracteres
+Buffer.byteLength(texto)     // 12 bytes (UTF-8: algunos ocupan más de 1 byte)
+</code></pre>
+<h3 id="stream">Stream</h3>
+<ul>
+<li>"Chorro" de datos que llega <strong>a trozos (chunks)</strong>, no de golpe. Ventaja: no cargar un fichero de 2 GB en memoria.</li>
+<li>Son <strong>emisores de eventos</strong>: <code>'data'</code> y <code>'end'</code> (y <code>'error'</code>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lectura</td>
+<td><code>fs.createReadStream</code>, <code>process.stdin</code>, la petición <code>req</code></td>
+</tr>
+<tr>
+<td>Escritura</td>
+<td><code>fs.createWriteStream</code>, <code>process.stdout</code>, la respuesta <code>res</code></td>
+</tr>
+<tr>
+<td>Dúplex</td>
+<td>Lectura y escritura a la vez (sockets)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-js">const lectura = fs.createReadStream('nombres.txt')
+const escritura = fs.createWriteStream('copia.txt')
+lectura.pipe(escritura)       // tubería: lo que se lee, se escribe
+lectura.on('data', (chunk) =&gt; console.log('Leídos', chunk.length, 'bytes'))
+       .on('end', () =&gt; console.log('Terminé de leer'))
+</code></pre>
+<h3 id="stdin-stdout">stdin / stdout</h3>
+<pre><code class="language-js">const { stdin, stdout } = process
+stdout.write('¿Cómo te llamas?: ')
+stdin.once('data', (resp) =&gt; { const nombre = resp.toString().trim(); /* ... */ })
+</code></pre>
+<p><code>stdin</code> = teclado (lectura), <code>stdout</code> = pantalla (escritura). <code>.once</code> escucha <strong>una sola vez</strong>. Cada respuesta llama al siguiente callback.</p>
+<h3 id="ejercicio-3-resuelto-contar-trozos-y-bytes">Ejercicio 3 resuelto: contar trozos y bytes</h3>
+<pre><code class="language-js">const fs = require('fs')
+const fichero = process.argv[2] || 'video.mp4'
+const lectura = fs.createReadStream(fichero)
+let trozos = 0, bytes = 0
+lectura.on('data', (chunk) =&gt; { trozos++; bytes += chunk.length })
+lectura.on('end', () =&gt; console.log(`${trozos} trozos, ${bytes} bytes`))
+lectura.on('error', (err) =&gt; console.error('Error:', err.message))
+</code></pre>
+<p>Cada trozo ≤ <strong>64 KB (65 536 bytes)</strong>. 5 000 000 / 65 536 = 76,3 → <strong>77 trozos</strong>. Sin el oyente <code>'error'</code> el programa se detiene.</p>
+<h2 id="4-eventos-patron-observador">4. Eventos (patrón observador)</h2>
+<table>
+<thead>
+<tr>
+<th>DOM (navegador)</th>
+<th>Node.js (events)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>boton.addEventListener('click', fn)</code></td>
+<td><code>emisor.on('click', fn)</code></td>
+</tr>
+<tr>
+<td>El navegador emite el click</td>
+<td><code>emisor.emit('click')</code> lo lanzamos nosotros</td>
+</tr>
+</tbody>
+</table>
+<p>Muchos objetos de Node son emisores: servidores HTTP, streams, <code>process</code>…</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on</code></td>
+<td>Escucha siempre</td>
+</tr>
+<tr>
+<td><code>once</code></td>
+<td>Escucha solo la <strong>1ª</strong> vez</td>
+</tr>
+<tr>
+<td><code>emit</code></td>
+<td>Lanza el evento (con argumentos)</td>
+</tr>
+<tr>
+<td><code>removeAllListeners</code></td>
+<td>Quita los oyentes</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-js">const EventEmitter = require('events')
+const emisor = new EventEmitter()
+emisor.on('saludo', (msg) =&gt; console.log('on -&gt;', msg))
+emisor.once('saludo', (msg) =&gt; console.log('once -&gt;', msg))
+emisor.emit('saludo', 'Primera emisión')   // on + once
+emisor.emit('saludo', 'Segunda emisión')   // solo on
+emisor.removeAllListeners('saludo')
+emisor.emit('saludo', 'Tercera')           // nadie escucha
+</code></pre>
+<h3 id="ejercicio-4-resuelto-termostato">Ejercicio 4 resuelto: termostato</h3>
+<pre><code class="language-js">const EventEmitter = require('events')
+const termostato = new EventEmitter()
+termostato.once('temperatura', () =&gt; console.log('Termostato encendido'))
+termostato.on('temperatura', (t) =&gt; console.log(`Temperatura: ${t} ºC`))
+termostato.on('temperatura', (t) =&gt; { if (t &gt; 30) console.log('¡Aviso! Hace calor') })
+;[22, 31, 27].forEach((t) =&gt; termostato.emit('temperatura', t))
+</code></pre>
+<p>Los oyentes se ejecutan <strong>en el orden en que se registraron</strong>.</p>
+<h2 id="5-ejercicio-el-reloj-clase-que-hereda-de-eventemitter">5. Ejercicio: el reloj (clase que hereda de EventEmitter)</h2>
+<pre><code class="language-js">// reloj.js
+const EventEmitter = require('events')
+class Reloj extends EventEmitter {
+  constructor() {
+    super()                                     // obligatorio al heredar
+    setInterval(() =&gt; this.emit('tictac'), 1000)
+  }
+  hora() {
+    const d = new Date()
+    const dos = (n) =&gt; String(n).padStart(2, '0')
+    return `${dos(d.getHours())}:${dos(d.getMinutes())}:${dos(d.getSeconds())}`
+  }
+}
+module.exports = Reloj
+
+// 06-usar-reloj.js
+const Reloj = require('./reloj')
+const reloj = new Reloj()
+reloj.on('tictac', () =&gt; console.log(reloj.hora()))
+</code></pre>
+<ul>
+<li><code>extends EventEmitter</code> → hereda <code>on</code>, <code>once</code>, <code>emit</code>. <code>super()</code> llama al constructor del padre. <code>padStart(2, '0')</code> → <code>7</code> → <code>"07"</code>.</li>
+</ul>
+<h3 id="reloj-en-formato-12-h">Reloj en formato 12 h</h3>
+<pre><code class="language-js">const h24 = d.getHours()
+const h12 = h24 % 12 === 0 ? 12 : h24 % 12     // 0→12, 13→1, 23→11
+const ampm = h24 &lt; 12 ? 'am' : 'pm'
+</code></pre>
+<p>Error típico: restar 12 solo si <code>h &gt; 12</code> → a medianoche sale <code>00</code>. Extra: emitir <code>'minuto'</code> cuando cambia el minuto (guardar <code>ultimoMinuto</code> y comparar en cada tictac).</p>
+<h3 id="resumen-u23">Resumen U2.3</h3>
+<ol>
+<li>Core = módulos incluidos (<code>fs</code>, <code>path</code>, <code>http</code>, <code>events</code>…). 2. En la doc, lo entre corchetes es opcional. 3. <code>process</code>: <code>argv</code>, <code>env</code>, <code>exit</code>… 4. Buffer = bytes; stream = datos a trozos. 5. Eventos: <code>on</code> / <code>once</code> / <code>emit</code>. 6. <code>class X extends EventEmitter</code> crea emisores propios.</li>
+</ol>
+<hr />
+<h1 id="u24-servidor-http-con-nodejs">U2.4 – Servidor HTTP con Node.js</h1>
+<h2 id="1-http-en-5-minutos">1. HTTP en 5 minutos</h2>
+<ul>
+<li>Cliente (navegador, Postman, Angular…) envía <strong>petición (request)</strong>: método + URL + cabeceras + cuerpo.</li>
+<li>Servidor (Node.js) devuelve <strong>respuesta (response)</strong>: código de estado + cabeceras + cuerpo (HTML, JSON…).</li>
+</ul>
+<pre><code>GET /contacto HTTP/1.1            HTTP/1.1 200 OK
+Host: localhost:3000              Content-Type: text/html; charset=utf-8
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GET</strong></td>
+<td>Pedir datos (escribir una URL, un enlace)</td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>Enviar datos nuevos (formularios)</td>
+</tr>
+<tr>
+<td><strong>PUT</strong></td>
+<td>Modificar datos</td>
+</tr>
+<tr>
+<td><strong>DELETE</strong></td>
+<td>Borrar datos</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>201</td>
+<td>Creado</td>
+</tr>
+<tr>
+<td>302</td>
+<td>Redirección</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Petición incorrecta</td>
+</tr>
+<tr>
+<td>404</td>
+<td>No encontrado</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Error del servidor</td>
+</tr>
+</tbody>
+</table>
+<p>Regla rápida: <strong>2xx bien · 3xx redirige · 4xx error del cliente · 5xx error del servidor.</strong></p>
+<h2 id="2-nuestro-primer-servidor">2. Nuestro primer servidor</h2>
+<pre><code class="language-js">const http = require('http')
+const servidor = http.createServer((req, res) =&gt; {
+  res.statusCode = 200
+  res.setHeader('Content-Type', 'text/html; charset=utf-8')
+  res.end('&lt;h1&gt;Hola desde Node.js&lt;/h1&gt;')
+})
+servidor.listen(3000, () =&gt; console.log('Servidor en http://localhost:3000'))
+</code></pre>
+<ul>
+<li><code>createServer</code> recibe la función que se ejecuta en <strong>cada petición</strong>. <code>listen(3000)</code> escucha en el puerto 3000.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><code>req</code> (petición)</th>
+<th><code>res</code> (respuesta)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>req.method</code> → GET, POST…</td>
+<td><code>res.statusCode = 404</code></td>
+</tr>
+<tr>
+<td><code>req.url</code> → <code>/contacto</code></td>
+<td><code>res.setHeader(nombre, valor)</code></td>
+</tr>
+<tr>
+<td><code>req.headers</code> → cabeceras</td>
+<td><code>res.writeHead(200, cabeceras)</code></td>
+</tr>
+<tr>
+<td>Es un <strong>stream de lectura</strong></td>
+<td><code>res.end(contenido)</code> → envía y <strong>cierra</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Toda respuesta debe terminar con <code>res.end()</code></strong>; si no, el navegador se queda "cargando" para siempre.</p>
+</blockquote>
+<h3 id="el-servidor-es-un-emisor-de-eventos">El servidor es un emisor de eventos</h3>
+<pre><code class="language-js">const servidor = http.createServer()
+servidor.on('request', (req, res) =&gt; res.end('Hola desde el evento request'))
+servidor.listen(3000)
+</code></pre>
+<h2 id="3-servir-ficheros-html">3. Servir ficheros HTML</h2>
+<pre><code class="language-js">const http = require('http'), fs = require('fs'), path = require('path')
+const ruta = path.join(__dirname, 'recursos', 'index.html')
+const HTML = { 'Content-Type': 'text/html; charset=utf-8' }
+const servidor = http.createServer((req, res) =&gt; {
+  fs.readFile(ruta, (err, datos) =&gt; {
+    if (err) { res.writeHead(500); return res.end('Error al leer el fichero') }
+    res.writeHead(200, HTML)
+    res.end(datos)
+  })
+})
+</code></pre>
+<p><code>path.join(__dirname, …)</code> → funciona se ejecute desde donde se ejecute.</p>
+<h3 id="con-streams-pipe">Con streams (pipe)</h3>
+<pre><code class="language-js">const servidor = http.createServer((req, res) =&gt; {
+  res.writeHead(200, HTML)
+  fs.createReadStream(ruta).pipe(res)     // res es stream de escritura
+})
+</code></pre>
+<p>Ideal para ficheros grandes. <strong>El stream se crea dentro de la función</strong> (uno nuevo en cada petición).</p>
+<h2 id="4-rutas-y-el-modulo-path">4. Rutas y el módulo path</h2>
+<pre><code class="language-js">const path = require('path')
+__dirname; __filename
+path.join(__dirname, 'recursos', 'index.html')
+path.basename('/fotos/2025/playa.jpg')   // playa.jpg
+path.extname('playa.jpg')                // .jpg
+</code></pre>
+<p>Métodos: <code>join</code> (une), <code>basename</code> (nombre), <code>extname</code> (extensión), <code>dirname</code> (carpeta). <code>path</code> solo trabaja con el <strong>texto</strong>, no comprueba si existe.</p>
+<h3 id="rutas-a-mano">Rutas a mano</h3>
+<pre><code class="language-js">const rutas = { '/': '&lt;h2&gt;Inicio&lt;/h2&gt;', '/acerca': '&lt;h2&gt;Acerca de nosotros&lt;/h2&gt;', '/contacto': '&lt;h2&gt;Contacto&lt;/h2&gt;' }
+const servidor = http.createServer((req, res) =&gt; {
+  console.log(req.method, req.url)
+  const contenido = rutas[req.url]
+  if (contenido) { res.writeHead(200, HTML); res.end('&lt;h1&gt;Hola Node.js&lt;/h1&gt;' + contenido) }
+  else { res.writeHead(404, HTML); res.end('&lt;h1&gt;Error 404&lt;/h1&gt;&lt;p&gt;La ruta no existe&lt;/p&gt;') }
+})
+</code></pre>
+<p>Con 50 rutas es pesado (comparar <code>req.url</code>/<code>req.method</code>, cabeceras, estáticos, formularios a trozos) → <strong>frameworks: Express (U2.5)</strong>.</p>
+<h2 id="5-formularios-get-y-post">5. Formularios: GET y POST</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>GET</th>
+<th>POST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dónde van los datos</td>
+<td>En la <strong>URL</strong>: <code>/buscar?nombre=Ana</code></td>
+<td>En el <strong>cuerpo</strong> de la petición</td>
+</tr>
+<tr>
+<td>¿Se ven?</td>
+<td>Sí, en la barra de direcciones</td>
+<td>No a simple vista</td>
+</tr>
+<tr>
+<td>Tamaño</td>
+<td>Limitado</td>
+<td>Sin límite práctico</td>
+</tr>
+<tr>
+<td>Uso típico</td>
+<td>Buscar, filtrar, enlaces</td>
+<td>Crear, login, enviar formularios</td>
+</tr>
+</tbody>
+</table>
+<p>POST no es "seguro" por sí solo: los datos viajan igual. <strong>La seguridad la da HTTPS.</strong></p>
+<pre><code class="language-html">&lt;form method=&quot;POST&quot; action=&quot;/&quot;&gt;
+  &lt;label&gt;Nombre: &lt;input name=&quot;nombre&quot; required&gt;&lt;/label&gt;
+  &lt;label&gt;Email: &lt;input name=&quot;email&quot; required&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+<p><strong>El atributo <code>name</code> es la "clave" con la que llega cada dato al servidor.</strong></p>
+<h3 id="recibir-datos-por-post-a-trozos">Recibir datos por POST (a trozos)</h3>
+<pre><code class="language-js">if (req.method === 'POST') {
+  let cuerpo = ''
+  req.on('data', (chunk) =&gt; { cuerpo += chunk })       // llegan a trozos
+  req.on('end', () =&gt; {
+    const params = new URLSearchParams(cuerpo)         // descodifica
+    const datos = Object.fromEntries(params)           // a objeto
+    res.writeHead(200, { 'Content-Type': 'application/json' })
+    res.end(JSON.stringify(datos))
+  })
+}
+</code></pre>
+<p><code>cuerpo</code> = <code>nombre=Ana&amp;email=ana%40ejemplo.com</code> (<code>%40</code> es la <code>@</code> codificada).</p>
+<h3 id="practica-saludo-por-get-solucion">Práctica: saludo por GET (solución)</h3>
+<pre><code class="language-js">const servidor = http.createServer((req, res) =&gt; {
+  const url = new URL(req.url, 'http://localhost')
+  res.setHeader('Content-Type', 'text/html; charset=utf-8')
+  if (url.pathname === '/saludo') {
+    const nombre = url.searchParams.get('nombre') || 'desconocido'
+    return res.end(`&lt;h1&gt;Hola ${nombre}&lt;/h1&gt;`)
+  }
+  res.statusCode = 404
+  res.end('&lt;h1&gt;Error 404&lt;/h1&gt;')
+})
+</code></pre>
+<p><code>searchParams.get</code> devuelve <code>null</code> si no existe → <code>|| 'desconocido'</code>. El <code>return</code> corta para no llegar al 404.</p>
+<h3 id="resumen-u24">Resumen U2.4</h3>
+<ol>
+<li>HTTP = petición (método, URL) + respuesta (código, cuerpo). 2. <code>http.createServer((req, res) =&gt; …)</code> + <code>listen(puerto)</code>. 3. Siempre <code>res.end()</code> y <code>Content-Type</code>. 4. <code>path.join(__dirname, …)</code>. 5. GET: datos en la URL · POST: en el cuerpo, a trozos. 6. A mano es pesado → Express.</li>
+</ol>
+<hr />
+<h1 id="u25-express-y-vistas-con-ejs">U2.5 – Express y vistas con EJS</h1>
+<h2 id="1-express-primeros-pasos">1. Express: primeros pasos</h2>
+<ul>
+<li><strong>Framework web</strong> para Node: mínimo y flexible. Simplifica rutas, estáticos, formularios, JSON. Se instala con npm. Usamos <strong>Express 5</strong>.</li>
+</ul>
+<pre><code class="language-js">// con http                                  // con Express
+if (req.url === '/acerca') {...}             app.get('/acerca', (req, res) =&gt; res.send('&lt;h2&gt;Acerca&lt;/h2&gt;'))
+</code></pre>
+<h3 id="crear-el-proyecto">Crear el proyecto</h3>
+<pre><code>mkdir pokemon-app &amp;&amp; cd pokemon-app
+npm init -y
+npm install express            (y ejs para las vistas)
+</code></pre>
+<p><code>package.json</code> → <code>"main": "app.js"</code>, <code>"scripts": { "start": "node app.js", "dev": "node --watch app.js" }</code>, <code>"dependencies": { "express": "^5.2.1" }</code>.</p>
+<h3 id="hola-mundo">Hola mundo</h3>
+<pre><code class="language-js">const express = require('express')
+const app = express()
+const PORT = 3000
+app.get('/', (req, res) =&gt; { res.send('¡Hola mundo desde Express!') })
+app.get('/contacto', (req, res) =&gt; { res.send('Estás en contacto') })
+app.listen(PORT, () =&gt; { console.log(`Servidor en http://localhost:${PORT}`) })
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const app = express()</code></td>
+<td>Crea la aplicación; todo se configura sobre <code>app</code></td>
+</tr>
+<tr>
+<td><code>app.get(ruta, fn)</code></td>
+<td>Si llega un GET a esa ruta, ejecuta la función</td>
+</tr>
+<tr>
+<td><code>res.send(...)</code></td>
+<td>Envía la respuesta (pone Content-Type y código 200 solo)</td>
+</tr>
+<tr>
+<td><code>app.listen(puerto)</code></td>
+<td>Arranca el servidor</td>
+</tr>
+</tbody>
+</table>
+<h3 id="node-watch"><code>node --watch</code></h3>
+<p>Reinicia el servidor al guardar. <strong>Incluido en Node</strong>, no hay que instalar nada. Antes: <code>nodemon</code> (<code>npx nodemon app.js</code>).</p>
+<h2 id="2-rutas-y-ficheros-estaticos">2. Rutas y ficheros estáticos</h2>
+<table>
+<thead>
+<tr>
+<th>Respuesta</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>res.send('texto')</code></td>
+<td>Texto o HTML</td>
+</tr>
+<tr>
+<td><code>res.json({ … })</code></td>
+<td>Datos JSON (API)</td>
+</tr>
+<tr>
+<td><code>res.render('vista')</code></td>
+<td>Vista EJS</td>
+</tr>
+<tr>
+<td><code>res.redirect('/')</code></td>
+<td>Redirigir a otra ruta</td>
+</tr>
+<tr>
+<td><code>res.status(404)</code></td>
+<td>Cambiar el código</td>
+</tr>
+<tr>
+<td><code>res.sendFile(ruta)</code></td>
+<td>Enviar un fichero (ruta absoluta)</td>
+</tr>
+</tbody>
+</table>
+<p>Cada ruta = <strong>método</strong> (get, post, put, delete) + <strong>ruta</strong> + <strong>función</strong>.</p>
+<h3 id="ficheros-estaticos">Ficheros estáticos</h3>
+<pre><code class="language-js">app.use(express.static(__dirname + '/public'))
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Fichero</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public/css/estilos.css</code></td>
+<td><code>/css/estilos.css</code></td>
+</tr>
+<tr>
+<td><code>public/img/logo.png</code></td>
+<td><code>/img/logo.png</code></td>
+</tr>
+<tr>
+<td><code>public/index.html</code></td>
+<td><code>/</code> o <code>/index.html</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>En la URL no se escribe <code>public</code>.</strong></p>
+<h3 id="el-orden-importa">El orden importa</h3>
+<p>Express recorre los <code>app.use</code> y rutas <strong>en el orden en que están escritos</strong>. <strong>El primero que responde gana</strong>; los demás no se ejecutan. Si hay <code>public/index.html</code> y <code>express.static</code> va antes de las rutas, ese fichero "tapa" a <code>app.get('/')</code>.</p>
+<h2 id="3-middleware-y-pagina-404">3. Middleware y página 404</h2>
+<ul>
+<li><strong>Middleware</strong>: función que se ejecuta en medio de cada petición. Recibe <strong><code>(req, res, next)</code></strong>; si no responde, <strong>debe llamar a <code>next()</code></strong>.</li>
+</ul>
+<pre><code class="language-js">app.use((req, res, next) =&gt; {
+  const hora = new Date().toLocaleTimeString()
+  console.log(`${hora} ${req.method} ${req.url}`)
+  next()                      // ¡pasa a lo siguiente!
+})
+</code></pre>
+<h3 id="pagina-404">Página 404</h3>
+<pre><code class="language-js">// ... todas las rutas antes ...
+app.use((req, res) =&gt; { res.status(404).send('&lt;h1&gt;Página no encontrada&lt;/h1&gt;') })
+</code></pre>
+<p>Es un middleware <strong>sin ruta</strong>: se ejecuta para cualquier URL, pero solo llega aquí si ninguna anterior respondió. <strong>SIEMPRE la última.</strong> En Express 5 <strong>ya no vale <code>app.get('*', …)</code></strong>.</p>
+<h3 id="appjs-completo-con-html-estatico">app.js completo (con HTML estático)</h3>
+<pre><code class="language-js">app.use(express.static(__dirname + '/public'))
+app.get('/', (req, res) =&gt; res.sendFile(__dirname + '/views/index.html'))
+app.get('/contacto', (req, res) =&gt; res.sendFile(__dirname + '/views/contacto.html'))
+app.use((req, res) =&gt; res.status(404).sendFile(__dirname + '/views/404.html'))
+</code></pre>
+<h2 id="4-vistas-dinamicas-con-ejs">4. Vistas dinámicas con EJS</h2>
+<ul>
+<li><strong>Motor de plantillas</strong> <strong>EJS (Embedded JavaScript)</strong> = HTML + JavaScript. Instalación: <code>npm install ejs</code>.</li>
+<li>Flujo: Datos <code>{ titulo, lista }</code> + plantilla <code>index.ejs</code> → HTML final.</li>
+</ul>
+<pre><code class="language-js">app.set('view engine', 'ejs')
+app.set('views', __dirname + '/views')
+app.use(express.static(__dirname + '/public'))
+</code></pre>
+<p>Las vistas están en <code>views/</code> con extensión <strong><code>.ejs</code></strong>.</p>
+<h3 id="resrender">res.render</h3>
+<pre><code class="language-js">app.get('/', (req, res) =&gt; {
+  const modulos = ['fs', 'http', 'path', 'events']
+  res.render('index', { titulo: 'Inicio', modulos })    // vista + datos
+})
+</code></pre>
+<pre><code class="language-ejs">&lt;%- include('partials/cabecera') %&gt;
+  &lt;h1&gt;&lt;%= titulo %&gt;&lt;/h1&gt;
+  &lt;ul&gt;
+    &lt;% modulos.forEach(m =&gt; { %&gt;
+      &lt;li&gt;&lt;%= m %&gt;&lt;/li&gt;
+    &lt;% }) %&gt;
+  &lt;/ul&gt;
+&lt;%- include('partials/pie') %&gt;
+</code></pre>
+<h3 id="sintaxis-ejs">Sintaxis EJS</h3>
+<table>
+<thead>
+<tr>
+<th>Etiqueta</th>
+<th>Qué hace</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;%= %&gt;</code></td>
+<td>Escribe un valor <strong>escapando el HTML</strong></td>
+<td><code>&lt;h1&gt;&lt;%= titulo %&gt;&lt;/h1&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;% %&gt;</code></td>
+<td>Ejecuta JS sin escribir (if, forEach…)</td>
+<td><code>&lt;% if (lista.length &gt; 0) { %&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;%- %&gt;</code></td>
+<td>Escribe HTML <strong>sin escapar</strong> (para <code>include</code>)</td>
+<td><code>&lt;%- include('partials/pie') %&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Seguridad:</strong> usa siempre <code>&lt;%=</code> para datos del usuario → evita <strong>XSS</strong> (inyección de HTML/JS).</p>
+<h3 id="vista-404-con-ejs">Vista 404 con EJS</h3>
+<pre><code class="language-js">app.use((req, res) =&gt; { res.status(404).render('404', { titulo: 'Error 404' }) })
+</code></pre>
+<h2 id="5-plantillas-parciales">5. Plantillas parciales</h2>
+<p>Problema: todas las páginas repiten DOCTYPE, <code>&lt;head&gt;</code>, menú y pie. Solución: <code>views/partials/cabecera.ejs</code> y <code>pie.ejs</code>.</p>
+<pre><code class="language-ejs">&lt;!-- views/partials/cabecera.ejs --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;&lt;%= titulo %&gt; | Node 2º DAM&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/css/estilos.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav&gt;&lt;a href=&quot;/&quot;&gt;Inicio&lt;/a&gt; | &lt;a href=&quot;/contacto&quot;&gt;Contacto&lt;/a&gt;&lt;/nav&gt;
+</code></pre>
+<pre><code class="language-ejs">&lt;!-- views/partials/pie.ejs --&gt;
+  &lt;footer&gt;Optativa Desarrollo Full Stack · 2º DAM&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<ul>
+<li>Las variables de <code>render</code> (<code>titulo</code>) <strong>llegan también a los parciales</strong> → cada página puede tener su <code>&lt;title&gt;</code>.</li>
+<li>El CSS se enlaza como <code>/css/estilos.css</code> (<strong>sin "public"</strong>).</li>
+</ul>
+<h3 id="practica-resuelta-pagina-acerca-de">Práctica resuelta: página "Acerca de"</h3>
+<pre><code class="language-js">app.get('/acerca', (req, res) =&gt; {
+  res.render('acerca', { titulo: 'Acerca de', equipo: ['Ana', 'Luis', 'Marta'] })
+})
+</code></pre>
+<pre><code class="language-ejs">&lt;%- include('partials/cabecera') %&gt;
+  &lt;h1&gt;&lt;%= titulo %&gt;&lt;/h1&gt;
+  &lt;p&gt;Este proyecto lo hemos hecho:&lt;/p&gt;
+  &lt;ul&gt;&lt;% equipo.forEach(persona =&gt; { %&gt;&lt;li&gt;&lt;%= persona %&gt;&lt;/li&gt;&lt;% }) %&gt;&lt;/ul&gt;
+&lt;%- include('partials/pie') %&gt;
+</code></pre>
+<p>Añadir <code>&lt;a href="/acerca"&gt;Acerca de&lt;/a&gt;</code> al menú de <code>cabecera.ejs</code>. <code>/acerca2</code> → 404.</p>
+<h3 id="errores-tipicos-sintoma-causa-solucion">Errores típicos (síntoma → causa → solución)</h3>
+<table>
+<thead>
+<tr>
+<th>Lo que ves</th>
+<th>Por qué pasa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/acerca</code> muestra la <strong>404</strong></td>
+<td>La ruta está escrita <strong>después</strong> de la 404</td>
+<td>Mover la ruta encima; la 404 <strong>siempre la última</strong></td>
+</tr>
+<tr>
+<td><code>equipo is not defined</code> (<code>acerca.ejs:5</code>)</td>
+<td>Se envía con un nombre y la vista usa otro (<code>companeros</code> vs <code>equipo</code>)</td>
+<td>Mismo nombre en <code>res.render</code> y en la vista</td>
+</tr>
+<tr>
+<td><code>Failed to lookup view "acerca"</code></td>
+<td>No encuentra <code>views/acerca.ejs</code> (nombre, carpeta o extensión <code>.html</code>)</td>
+<td>El fichero debe ser <code>acerca.ejs</code> dentro de <code>views/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="resumen-u25">Resumen U2.5</h3>
+<ol>
+<li><code>app.get(ruta, (req, res) =&gt; …)</code>. 2. <code>npm run dev</code> con <code>--watch</code>. 3. <code>express.static</code> sirve <code>public</code> (sin escribirla en la URL). 4. <strong>El orden importa:</strong> la 404 con <code>app.use</code> va la última. 5. <code>res.render(vista, datos)</code> + <code>&lt;%= %&gt;</code> y <code>&lt;% %&gt;</code>. 6. Cabecera y pie en <code>partials</code> con <code>&lt;%- include() %&gt;</code>.</li>
+</ol>
+<hr />
+<h1 id="u26-rutas-con-expressrouter">U2.6 – Rutas con express.Router</h1>
+<h2 id="1-organizar-las-rutas">1. Organizar las rutas</h2>
+<ul>
+<li>Con muchas rutas, <code>app.js</code> se hace enorme → agrupar por temas en la carpeta <strong><code>routes/</code></strong>.</li>
+<li>Cada fichero crea un <strong>router</strong> (una "mini aplicación" de rutas) y lo <strong>exporta</strong>.</li>
+</ul>
+<pre><code>pokemon-app/
+├── app.js
+├── package.json
+├── public/
+├── routes/
+│   ├── web.js        ← /  y  /contacto
+│   └── pokemon.js    ← /pokemon/...
+└── views/
+</code></pre>
+<h3 id="un-fichero-de-rutas">Un fichero de rutas</h3>
+<pre><code class="language-js">// routes/web.js
+const express = require('express')
+const router = express.Router()
+router.get('/', (req, res) =&gt; { res.render('index', { titulo: 'Inicio' }) })
+router.get('/contacto', (req, res) =&gt; { res.render('contacto', { titulo: 'Contacto' }) })
+module.exports = router
+</code></pre>
+<ul>
+<li><code>express.Router()</code> crea el router. Se usa <strong><code>router.get</code></strong> (no <code>app.get</code>). Al final <strong><code>module.exports = router</code></strong>.</li>
+</ul>
+<h3 id="conectar-los-routers-en-appjs">Conectar los routers en app.js</h3>
+<pre><code class="language-js">app.use('/', require('./routes/web'))
+app.use('/pokemon', require('./routes/pokemon'))
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>En el router…</th>
+<th>Prefijo en app.js</th>
+<th>URL final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>router.get('/')</code></td>
+<td><code>app.use('/', …web)</code></td>
+<td><code>/</code></td>
+</tr>
+<tr>
+<td><code>router.get('/contacto')</code></td>
+<td><code>app.use('/', …web)</code></td>
+<td><code>/contacto</code></td>
+</tr>
+<tr>
+<td><code>router.get('/')</code></td>
+<td><code>app.use('/pokemon', …)</code></td>
+<td><code>/pokemon</code></td>
+</tr>
+<tr>
+<td><code>router.get('/crear')</code></td>
+<td><code>app.use('/pokemon', …)</code></td>
+<td><code>/pokemon/crear</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>URL final = prefijo de <code>app.use</code> + ruta del router.</strong></p>
+<h2 id="2-el-panel-de-pokemon-datos-fijos">2. El panel de Pokémon (datos fijos)</h2>
+<pre><code class="language-js">// routes/pokemon.js
+const express = require('express')
+const router = express.Router()
+const arrayPokemon = [
+  { id: 'pk01', nombre: 'Caterpie', tipo: 'Bicho', descripcion: 'Le encantan las hojas' },
+  { id: 'pk02', nombre: 'Weedle',   tipo: 'Bicho', descripcion: 'Tiene un aguijón en la cabeza' },
+  { id: 'pk03', nombre: 'Magikarp', tipo: 'Agua',  descripcion: 'Solo sabe salpicar' }
+]
+router.get('/', (req, res) =&gt; { res.render('pokemon', { titulo: 'Pokémon', arrayPokemon }) })
+module.exports = router
+</code></pre>
+<p>Es el mismo formato (array de objetos) que devolverá MongoDB.</p>
+<h2 id="3-recorrer-datos-en-ejs">3. Recorrer datos en EJS</h2>
+<pre><code class="language-ejs">&lt;%- include('partials/cabecera') %&gt;
+  &lt;h1&gt;&lt;%= titulo %&gt;&lt;/h1&gt;
+  &lt;% if (arrayPokemon.length &gt; 0) { %&gt;
+    &lt;table class=&quot;table&quot;&gt;
+      &lt;thead class=&quot;table-dark&quot;&gt;
+        &lt;tr&gt;&lt;th&gt;Nombre&lt;/th&gt;&lt;th&gt;Tipo&lt;/th&gt;&lt;th&gt;Descripción&lt;/th&gt;&lt;th&gt;Acciones&lt;/th&gt;&lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;% arrayPokemon.forEach(pokemon =&gt; { %&gt;
+          &lt;tr&gt;
+            &lt;td&gt;&lt;%= pokemon.nombre %&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;%= pokemon.tipo %&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;%= pokemon.descripcion %&gt;&lt;/td&gt;
+            &lt;td&gt;&lt;a class=&quot;btn btn-warning btn-sm&quot; href=&quot;/pokemon/&lt;%= pokemon.id %&gt;&quot;&gt;Editar&lt;/a&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;% }) %&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;% } else { %&gt;
+    &lt;div class=&quot;alert alert-info&quot;&gt;No hay Pokémon todavía.&lt;/div&gt;
+  &lt;% } %&gt;
+&lt;%- include('partials/pie') %&gt;
+</code></pre>
+<ul>
+<li><code>&lt;% if (…) { %&gt;</code> muestra la tabla solo si hay datos · <code>forEach</code> repite el <code>&lt;tr&gt;</code> por Pokémon · <code>&lt;% } else { %&gt;</code> mensaje si la lista está vacía.</li>
+</ul>
+<h2 id="4-bootstrap-en-las-vistas">4. Bootstrap en las vistas</h2>
+<pre><code class="language-html">&lt;!-- views/partials/cabecera.ejs --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;&lt;%= titulo %&gt; | Pokédex DAM&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/css/estilos.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+</code></pre>
+<ul>
+<li>Se enlaza por <strong>CDN</strong> en la cabecera común (todas las vistas lo heredan).</li>
+<li>Clases útiles: <code>container</code>, <code>table</code>, <code>table-dark</code>, <code>btn</code>, <code>btn-dark</code>, <code>btn-warning</code>, <code>form-control</code>, <code>alert</code>.</li>
+<li>Tu CSS va <strong>después</strong> de Bootstrap para poder sobrescribir.</li>
+</ul>
+<h2 id="practica-resuelta-ampliar-el-panel">Práctica resuelta: ampliar el panel</h2>
+<ol>
+<li>Cuarto Pokémon (Pikachu, <code>pk04</code>) y propiedad <code>nivel</code> en todos.</li>
+<li>Columna <code>&lt;th&gt;Nivel&lt;/th&gt;</code> y <code>&lt;td&gt;&lt;%= pokemon.nivel %&gt;&lt;/td&gt;</code>.</li>
+<li>Array vacío → <code>No hay Pokémon todavía</code>.</li>
+<li><code>routes/entrenadores.js</code> + <code>views/entrenadores.ejs</code> + <code>app.use('/entrenadores', require('./routes/entrenadores'))</code>.</li>
+</ol>
+<pre><code class="language-js">// app.js completo
+const express = require('express')
+const app = express()
+const PORT = 3000
+app.set('view engine', 'ejs')
+app.set('views', __dirname + '/views')
+app.use(express.static(__dirname + '/public'))
+app.use('/', require('./routes/web'))
+app.use('/pokemon', require('./routes/pokemon'))
+app.use('/entrenadores', require('./routes/entrenadores'))
+app.use((req, res) =&gt; { res.status(404).render('404', { titulo: 'Error 404' }) })   // última
+app.listen(PORT, () =&gt; { console.log(`Servidor en http://localhost:${PORT}`) })
+</code></pre>
+<p><code>/entrenador</code> (sin "es") → 404.</p>
+<h3 id="resumen-u26">Resumen U2.6</h3>
+<ol>
+<li><code>express.Router()</code> agrupa rutas en <code>routes/</code>. 2. <code>module.exports = router</code>. 3. <code>app.use('/prefijo', require('./routes/x'))</code>. 4. URL final = prefijo + ruta. 5. EJS: <code>if</code> + <code>forEach</code>. 6. Bootstrap por CDN en la cabecera.</li>
+</ol>
+<hr />
+<h1 id="u27-mongodb-y-variables-de-entorno">U2.7 – MongoDB y variables de entorno</h1>
+<h2 id="1-mongodb-y-atlas">1. MongoDB y Atlas</h2>
+<ul>
+<li>BD <strong>NoSQL orientada a documentos</strong>. Cada registro es un <strong>documento</strong> con formato parecido a <strong>JSON</strong>. <strong>Esquema flexible</strong> (no hay que definir tablas antes).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>SQL (MySQL)</th>
+<th>MongoDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base de datos</td>
+<td>Base de datos</td>
+</tr>
+<tr>
+<td>Tabla</td>
+<td><strong>Colección</strong></td>
+</tr>
+<tr>
+<td>Fila / registro</td>
+<td><strong>Documento</strong></td>
+</tr>
+<tr>
+<td>Columna</td>
+<td><strong>Campo</strong></td>
+</tr>
+<tr>
+<td>Clave primaria (id)</td>
+<td><strong><code>_id</code></strong> (automático)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;_id&quot;: &quot;6650a1f2c3b4d5e6f7a8b9c0&quot;, &quot;nombre&quot;: &quot;Pikachu&quot;, &quot;tipo&quot;: &quot;Eléctrico&quot;, &quot;descripcion&quot;: &quot;Almacena electricidad&quot; }
+</code></pre>
+<h3 id="mongodb-atlas-bd-en-la-nube-5-pasos">MongoDB Atlas (BD en la nube): 5 pasos</h3>
+<ol>
+<li>Crear cuenta en mongodb.com (Atlas).</li>
+<li>Crear un <strong>cluster gratuito (M0)</strong>.</li>
+<li><strong>Database Access</strong>: crear <strong>usuario de la BD</strong> (usuario/contraseña solo para la BD, no es tu cuenta de Atlas). Contraseñas <strong>sin <code>@</code> ni <code>#</code></strong>.</li>
+<li><strong>Network Access</strong>: añadir tu IP o <strong><code>0.0.0.0/0</code></strong> (cualquier IP; clase y despliegue).</li>
+<li><strong>Connect &gt; Drivers &gt; Node.js</strong>: copiar la cadena <code>mongodb+srv://…</code>.</li>
+</ol>
+<p>Crear datos: <em>Browse Collections</em> → <em>Create Database</em> (base <code>pokemon</code>, colección <code>pokemon</code>) → <em>Insert Document</em> (sin <code>_id</code>; se genera solo).</p>
+<h3 id="la-cadena-de-conexion">La cadena de conexión</h3>
+<p><code>mongodb+srv://USUARIO:CONTRASEÑA@cluster0.abcde.mongodb.net/pokemon</code></p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mongodb+srv://</code></td>
+<td>Protocolo (Atlas)</td>
+</tr>
+<tr>
+<td><code>USUARIO:CONTRASEÑA</code></td>
+<td>Usuario de la BD (Database Access)</td>
+</tr>
+<tr>
+<td><code>cluster0.abcde.mongodb.net</code></td>
+<td>Dirección de tu cluster</td>
+</tr>
+<tr>
+<td><code>/pokemon</code></td>
+<td><strong>Nombre de la base de datos</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>La cadena es una contraseña: nunca en el código ni en GitHub.</strong></p>
+<h2 id="2-variables-de-entorno-env">2. Variables de entorno (.env)</h2>
+<ul>
+<li>Si ponemos usuario/contraseña en <code>app.js</code> y lo subimos a GitHub, cualquiera los ve (hay bots que rastrean GitHub y los encuentran en <strong>minutos</strong>). Además la configuración cambia entre tu PC y el servidor (puerto, BD…).</li>
+</ul>
+<pre><code class="language-js">// MAL:   const uri = 'mongodb+srv://ana:Secreta123@cluster0...'
+// BIEN:
+const uri = process.env.MONGODB_URI
+</code></pre>
+<pre><code># .env (raíz del proyecto)
+PORT=3000
+MONGODB_URI=mongodb+srv://ana:Secreta123@cluster0.abcde.mongodb.net/pokemon
+</code></pre>
+<pre><code class="language-js">// app.js — PRIMERA línea
+require('dotenv').config({ quiet: true })     // lee el .env y llena process.env
+const express = require('express')
+const mongoose = require('mongoose')
+const app = express()
+const PORT = process.env.PORT || 3000         // en Render el puerto lo pone la plataforma
+</code></pre>
+<ul>
+<li><code>npm install dotenv</code>. <strong>Debe ser la primera línea del programa.</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Fichero</th>
+<th>Se sube a GitHub</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.env</code></td>
+<td><strong>NUNCA</strong> (va en <code>.gitignore</code>)</td>
+<td>Valores reales</td>
+</tr>
+<tr>
+<td><code>.env.example</code></td>
+<td><strong>Sí</strong></td>
+<td>Plantilla con nombres de variables, sin valores reales</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td>Sí</td>
+<td><code>node_modules</code> y <code>.env</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>process.env.PORT || 3000</code> → si existe la variable se usa; si no, el valor por defecto (clave para el despliegue).</p>
+<h2 id="3-conectar-con-mongoose">3. Conectar con Mongoose</h2>
+<ul>
+<li><strong>ODM (Object Document Mapper)</strong> para MongoDB. Define <strong>esquemas</strong> (campos y tipos), <strong>valida</strong> y ofrece métodos (<code>find</code>, <code>create</code>, <code>findByIdAndUpdate</code>…). <strong>Todos devuelven promesas</strong> → <code>async/await</code>. <code>npm install mongoose</code>.</li>
+</ul>
+<pre><code class="language-js">mongoose.connect(process.env.MONGODB_URI)
+  .then(() =&gt; console.log('Base de datos conectada'))
+  .catch((err) =&gt; console.error('Error BD:', err.message))
+</code></pre>
+<h3 id="errores-tipicos-de-conexion">Errores típicos de conexión</h3>
+<table>
+<thead>
+<tr>
+<th>Mensaje</th>
+<th>Causa probable</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bad auth</code> / <code>Authentication failed</code></td>
+<td>Usuario o contraseña mal</td>
+<td>Revisar Database Access y el <code>.env</code></td>
+</tr>
+<tr>
+<td><code>querySrv ENOTFOUND</code></td>
+<td>Dirección del cluster mal copiada</td>
+<td>Volver a copiar la cadena</td>
+</tr>
+<tr>
+<td><code>…IP that isn't whitelisted</code></td>
+<td>Tu IP no tiene permiso</td>
+<td>Network Access: añadir IP</td>
+</tr>
+<tr>
+<td><code>uri … must be a string</code></td>
+<td><code>process.env.MONGODB_URI</code> vacío</td>
+<td>¿Existe el <code>.env</code>? ¿Nombre bien escrito?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-modelos-y-consultas">4. Modelos y consultas</h2>
+<pre><code class="language-js">// models/pokemon.js
+const mongoose = require('mongoose')
+const pokemonSchema = new mongoose.Schema({
+  nombre: { type: String, required: true },
+  tipo: { type: String, required: true },
+  descripcion: String
+})
+// model(nombre, esquema, colección en MongoDB)
+const Pokemon = mongoose.model('Pokemon', pokemonSchema, 'pokemon')
+module.exports = Pokemon
+</code></pre>
+<ul>
+<li><code>Schema</code>: campos y tipos; <code>required</code> los hace obligatorios. <code>model</code>: objeto para las consultas. <strong>3.er parámetro = nombre exacto de la colección en Atlas.</strong></li>
+</ul>
+<h3 id="usar-el-modelo-en-las-rutas">Usar el modelo en las rutas</h3>
+<pre><code class="language-js">// routes/pokemon.js
+const express = require('express')
+const router = express.Router()
+const Pokemon = require('../models/pokemon')
+router.get('/', async (req, res) =&gt; {
+  const arrayPokemon = await Pokemon.find()
+  res.render('pokemon', { titulo: 'Pokémon', arrayPokemon })
+})
+module.exports = router
+</code></pre>
+<p><strong>La vista no cambia</strong>: el array antes era fijo, ahora viene de <code>Pokemon.find()</code>.</p>
+<h3 id="appjs-completo-vistas-rutas-servidor">app.js completo (vistas, rutas, servidor)</h3>
+<pre><code class="language-js">app.set('view engine', 'ejs')
+app.set('views', __dirname + '/views')
+app.get('/', (req, res) =&gt; res.redirect('/pokemon'))
+app.use('/pokemon', require('./routes/pokemon'))
+app.listen(PORT, () =&gt; { console.log(`Servidor en http://localhost:${PORT}`) })
+</code></pre>
+<p>Antes: <code>npm install ejs</code>. Sin <code>app.listen</code> conecta con la BD pero no abre ninguna página.</p>
+<h3 id="si-falla">Si falla</h3>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lista vacía</td>
+<td>La URI no acaba en <code>/pokemon</code> o el modelo no tiene el 3.er parámetro</td>
+</tr>
+<tr>
+<td><code>Cannot GET /pokemon</code></td>
+<td>Falta <code>app.use</code> o el <code>module.exports</code> del router</td>
+</tr>
+<tr>
+<td><code>Failed to lookup view</code></td>
+<td>La vista no está en <code>views/pokemon.ejs</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="consultas-mas-usadas-todas-devuelven-promesa-await-en-funcion-async">Consultas más usadas (todas devuelven promesa → <code>await</code> en función <code>async</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué hace</th>
+<th>Se usa en</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Pokemon.find()</code></td>
+<td>Todos los documentos</td>
+<td>Listado</td>
+</tr>
+<tr>
+<td><code>Pokemon.find({ tipo: 'Agua' })</code></td>
+<td>Los que cumplen el filtro</td>
+<td>Búsquedas</td>
+</tr>
+<tr>
+<td><code>Pokemon.findById(id)</code></td>
+<td>Uno por su <code>_id</code></td>
+<td>Detalle</td>
+</tr>
+<tr>
+<td><code>Pokemon.create(datos)</code></td>
+<td>Crea y guarda uno nuevo</td>
+<td>Formulario crear</td>
+</tr>
+<tr>
+<td><code>Pokemon.findByIdAndUpdate(id, datos)</code></td>
+<td>Modifica uno</td>
+<td>Editar</td>
+</tr>
+<tr>
+<td><code>Pokemon.findByIdAndDelete(id)</code></td>
+<td>Borra uno</td>
+<td>Eliminar</td>
+</tr>
+<tr>
+<td><code>Pokemon.countDocuments()</code></td>
+<td>Cuántos hay</td>
+<td>Estadísticas</td>
+</tr>
+</tbody>
+</table>
+<p>Orden: <code>.find().sort({ nombre: 1 })</code> (1 ascendente, -1 descendente).</p>
+<h2 id="practica-resuelta-personajes-de-mario-bros">Práctica resuelta: personajes de Mario Bros</h2>
+<ul>
+<li>Atlas: BD <code>mariobros</code>, colección <code>personajes</code>, 4 documentos (Mario/Humano/Salto, Luigi/Humano/Supersalto, Bowser/Koopa/Aliento de fuego, Toad/Champiñón/Correr rápido).</li>
+<li><code>.env</code>: <code>MONGODB_URI=mongodb+srv://USUARIO:CONTRASEÑA@cluster0.xxxxx.mongodb.net/mariobros</code></li>
+</ul>
+<pre><code class="language-js">// models/personaje.js
+const personajeSchema = new mongoose.Schema({
+  nombre: { type: String, required: true },
+  especie: { type: String, required: true },
+  habilidad: String
+})
+module.exports = mongoose.model('Personaje', personajeSchema, 'personajes')
+
+// routes/personajes.js
+router.get('/', async (req, res) =&gt; {
+  const arrayPersonajes = await Personaje.find().sort({ nombre: 1 })
+  const total = await Personaje.countDocuments()
+  res.render('personajes', { titulo: 'Personajes', arrayPersonajes, total })
+})
+</code></pre>
+<p>Resultado: «Total: 4 personajes» y tabla ordenada: Bowser, Luigi, Mario, Toad.</p>
+<h3 id="resumen-u27">Resumen U2.7</h3>
+<ol>
+<li>MongoDB: documentos en colecciones; <code>_id</code> automático. 2. Atlas: cluster gratis + usuario BD + acceso de red + cadena. 3. Secretos en <code>.env</code> (dotenv) y <code>.env</code> en <code>.gitignore</code>. 4. <code>mongoose.connect(process.env.MONGODB_URI)</code> devuelve promesa. 5. Un esquema y un modelo por colección en <code>models/</code>. 6. <code>await Pokemon.find()</code> sustituye al array fijo.</li>
+</ol>
+<hr />
+<h1 id="u28-operaciones-crud">U2.8 – Operaciones CRUD</h1>
+<h2 id="1-crud-en-nuestra-aplicacion">1. CRUD en nuestra aplicación</h2>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Método HTTP</th>
+<th>Ruta</th>
+<th>Mongoose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Listar (Read)</td>
+<td>GET</td>
+<td><code>/pokemon</code></td>
+<td><code>find()</code></td>
+</tr>
+<tr>
+<td>Formulario nuevo</td>
+<td>GET</td>
+<td><code>/pokemon/crear</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Crear (Create)</td>
+<td><strong>POST</strong></td>
+<td><code>/pokemon</code></td>
+<td><code>create(datos)</code></td>
+</tr>
+<tr>
+<td>Ver uno (Read)</td>
+<td>GET</td>
+<td><code>/pokemon/:id</code></td>
+<td><code>findById(id)</code></td>
+</tr>
+<tr>
+<td>Editar (Update)</td>
+<td><strong>PUT</strong></td>
+<td><code>/pokemon/:id</code></td>
+<td><code>findByIdAndUpdate(id, datos)</code></td>
+</tr>
+<tr>
+<td>Eliminar (Delete)</td>
+<td><strong>DELETE</strong></td>
+<td><code>/pokemon/:id</code></td>
+<td><code>findByIdAndDelete(id)</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong><code>/pokemon/crear</code> debe ir ANTES que <code>/pokemon/:id</code></strong>: si no, Express pensaría que "crear" es un id.</p>
+</blockquote>
+<h2 id="2-crear-formulario-y-post">2. Crear: formulario y POST</h2>
+<h3 id="leer-los-datos-del-formulario-middlewares-en-appjs">Leer los datos del formulario (middlewares en app.js)</h3>
+<pre><code class="language-js">app.use(express.static(__dirname + '/public'))
+app.use(express.urlencoded({ extended: true }))   // formularios HTML → req.body
+app.use(express.json())                            // JSON → req.body (editar con fetch)
+</code></pre>
+<p><code>body-parser</code> <strong>ya no hace falta</strong>: viene incluido en Express.</p>
+<h3 id="formulario-de-alta">Formulario de alta</h3>
+<pre><code class="language-ejs">&lt;%- include('partials/cabecera') %&gt;
+  &lt;h1&gt;Nuevo Pokémon&lt;/h1&gt;
+  &lt;% if (typeof error !== 'undefined') { %&gt;
+    &lt;div class=&quot;alert alert-danger&quot;&gt;&lt;%= error %&gt;&lt;/div&gt;
+  &lt;% } %&gt;
+  &lt;form action=&quot;/pokemon&quot; method=&quot;POST&quot;&gt;
+    &lt;input class=&quot;form-control my-2&quot; name=&quot;nombre&quot; placeholder=&quot;Nombre&quot; required&gt;
+    &lt;input class=&quot;form-control my-2&quot; name=&quot;tipo&quot; placeholder=&quot;Tipo&quot; required&gt;
+    &lt;input class=&quot;form-control my-2&quot; name=&quot;descripcion&quot; placeholder=&quot;Descripción&quot;&gt;
+    &lt;button class=&quot;btn btn-dark&quot; type=&quot;submit&quot;&gt;Agregar&lt;/button&gt;
+  &lt;/form&gt;
+&lt;%- include('partials/pie') %&gt;
+</code></pre>
+<p><code>action="/pokemon" method="POST"</code> y los <strong><code>name</code> coinciden con los campos del esquema</strong>.</p>
+<h3 id="rutas-para-crear">Rutas para crear</h3>
+<pre><code class="language-js">// FORMULARIO -&gt; GET /pokemon/crear (¡antes que /:id!)
+router.get('/crear', (req, res) =&gt; { res.render('crear', { titulo: 'Nuevo Pokémon' }) })
+
+// CREAR -&gt; POST /pokemon
+router.post('/', async (req, res) =&gt; {
+  try {
+    await Pokemon.create(req.body)         // { nombre, tipo, ... }
+    res.redirect('/pokemon')
+  } catch (error) {
+    res.render('crear', { titulo: 'Nuevo Pokémon', error: 'Rellena nombre y tipo' })
+  }
+})
+</code></pre>
+<p>Flujo: Formulario → POST <code>/pokemon</code> → <code>create()</code> → <code>redirect</code>. Si falta un campo obligatorio, se vuelve a mostrar el formulario con un error.</p>
+<h2 id="3-ver-un-pokemon-rutas-con-parametros">3. Ver un Pokémon: rutas con parámetros</h2>
+<pre><code class="language-js">// DETALLE -&gt; GET /pokemon/:id
+router.get('/:id', async (req, res) =&gt; {
+  try {
+    const pokemon = await Pokemon.findById(req.params.id)
+    if (!pokemon) throw new Error('No existe')
+    res.render('detalle', { titulo: pokemon.nombre, pokemon, error: false })
+  } catch (error) {
+    res.render('detalle', { titulo: 'Error', error: true, mensaje: 'Pokémon no encontrado' })
+  }
+})
+</code></pre>
+<ul>
+<li><code>/pokemon/6650a1f2…</code> → <code>req.params.id = "6650a1f2…"</code>. Si el id no existe o no tiene formato de MongoDB, <code>findById</code> falla y se muestra el error (<strong>try/catch</strong>).</li>
+<li>En el listado: <code>href="/pokemon/&lt;%= pokemon.id %&gt;"</code> (<code>pokemon.id</code> es el <code>_id</code> convertido a texto).</li>
+<li><code>detalle.ejs</code>: <code>&lt;% if (error) { %&gt; &lt;p&gt;&lt;%= mensaje %&gt;&lt;/p&gt; &lt;a class="btn btn-dark" href="/pokemon"&gt;Volver&lt;/a&gt; &lt;% } else { %&gt; &lt;form id="editar" data-id="&lt;%= pokemon.id %&gt;"&gt; … &lt;% } %&gt;</code></li>
+</ul>
+<h2 id="4-eliminar-delete-con-fetch">4. Eliminar: DELETE con fetch</h2>
+<ul>
+<li><strong>Un <code>&lt;form&gt;</code> HTML solo puede enviar GET o POST.</strong> Para DELETE y PUT se usa <strong><code>fetch</code></strong> desde el navegador.</li>
+<li>Con <code>fetch</code>, el servidor responde <strong>JSON</strong> (no <code>res.redirect</code>); la redirección la hace el JS con <code>window.location.href</code>.</li>
+</ul>
+<pre><code class="language-js">// ELIMINAR -&gt; DELETE /pokemon/:id
+router.delete('/:id', async (req, res) =&gt; {
+  try {
+    const borrado = await Pokemon.findByIdAndDelete(req.params.id)
+    if (!borrado) { return res.json({ estado: false, mensaje: 'No existe' }) }
+    res.json({ estado: true, mensaje: 'Pokémon eliminado' })
+  } catch (error) {
+    res.json({ estado: false, mensaje: 'No se pudo eliminar' })
+  }
+})
+</code></pre>
+<p><code>findByIdAndDelete</code> devuelve <code>null</code> si no encuentra el documento.</p>
+<pre><code class="language-html">&lt;hr&gt;
+&lt;button class=&quot;btn btn-danger&quot; id=&quot;eliminar&quot; data-id=&quot;&lt;%= pokemon.id %&gt;&quot;&gt;Eliminar&lt;/button&gt;
+&lt;script&gt;
+  const btn = document.querySelector('#eliminar')
+  btn?.addEventListener('click', async () =&gt; {
+    const url = `/pokemon/${btn.dataset.id}`
+    const resp = await fetch(url, { method: 'DELETE' })
+    const res = await resp.json()
+    if (res.estado) window.location.href = '/pokemon'
+    else alert(res.mensaje)
+  })
+&lt;/script&gt;
+</code></pre>
+<p><code>data-id</code> guarda el id en el botón; en JS se lee con <code>btn.dataset.id</code>.</p>
+<h2 id="5-editar-put-con-fetch">5. Editar: PUT con fetch</h2>
+<pre><code class="language-ejs">&lt;form id=&quot;editar&quot; data-id=&quot;&lt;%= pokemon.id %&gt;&quot;&gt;
+  &lt;input class=&quot;form-control my-2&quot; name=&quot;nombre&quot; value=&quot;&lt;%= pokemon.nombre %&gt;&quot;&gt;
+  &lt;input class=&quot;form-control my-2&quot; name=&quot;tipo&quot; value=&quot;&lt;%= pokemon.tipo %&gt;&quot;&gt;
+  &lt;input class=&quot;form-control my-2&quot; name=&quot;descripcion&quot; value=&quot;&lt;%= pokemon.descripcion %&gt;&quot;&gt;
+  &lt;button class=&quot;btn btn-warning&quot;&gt;Guardar cambios&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+<p>Los <code>value</code> rellenan el formulario con los datos actuales.</p>
+<pre><code class="language-js">// EDITAR -&gt; PUT /pokemon/:id
+router.put('/:id', async (req, res) =&gt; {
+  try {
+    await Pokemon.findByIdAndUpdate(req.params.id, req.body, { runValidators: true })
+    res.json({ estado: true, mensaje: 'Pokémon editado' })
+  } catch (error) {
+    res.json({ estado: false, mensaje: 'No se pudo editar' })
+  }
+})
+</code></pre>
+<ul>
+<li><code>req.body</code> llega como JSON → hace falta <strong><code>express.json()</code></strong>. <strong><code>runValidators: true</code></strong> aplica al editar las reglas del esquema (<code>required</code>, <code>min</code>, <code>max</code>…).</li>
+</ul>
+<pre><code class="language-js">const form = document.querySelector('#editar')
+form?.addEventListener('submit', async (e) =&gt; {
+  e.preventDefault()                                   // no recargar la página
+  const datos = Object.fromEntries(new FormData(form)) // recoge todos los campos
+  const resp = await fetch(`/pokemon/${form.dataset.id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos)
+  })
+  const res = await resp.json()
+  if (res.estado) window.location.href = '/pokemon'
+  else alert(res.mensaje)
+})
+</code></pre>
+<ul>
+<li><code>preventDefault()</code> evita recargar · <code>new FormData(form)</code> recoge los campos · <code>JSON.stringify</code> + cabecera <code>Content-Type: application/json</code>.</li>
+</ul>
+<h2 id="practica-resuelta-mejorar-el-crud">Práctica resuelta: mejorar el CRUD</h2>
+<ol>
+<li><strong>Confirmar antes de eliminar</strong>: <code>if (!confirm('¿Seguro?')) return</code> al inicio del listener (antes del <code>fetch</code>).</li>
+<li><strong>Campo <code>nivel</code></strong>: esquema <code>nivel: { type: Number, min: 1, max: 100 }</code>; input <code>type="number" name="nivel" min="1" max="100"</code> en <code>crear.ejs</code> y <code>detalle.ejs</code>; columna en <code>pokemon.ejs</code> con <code>&lt;%= pokemon.nivel ?? '-' %&gt;</code>. Las rutas no cambian (<code>req.body</code> ya trae <code>nivel</code>; <code>FormData</code> lo recoge).</li>
+<li><strong>Crear sin nombre</strong>:</li>
+</ol>
+<pre><code class="language-js">router.post('/', async (req, res) =&gt; {
+  const datos = req.body
+  if (!datos.nombre || datos.nombre.trim() === '') {
+    return res.render('crear', { titulo: 'Nuevo Pokémon', datos, error: 'El nombre es obligatorio' })
+  }
+  try { await Pokemon.create(datos); res.redirect('/pokemon') }
+  catch (error) {
+    res.render('crear', { titulo: 'Nuevo Pokémon', datos, error: 'Revisa el tipo y el nivel (1-100)' })
+  }
+})
+</code></pre>
+<p>Se devuelve <code>datos</code> para conservar lo escrito → <code>GET /crear</code> pasa <code>datos: {}</code> y los inputs llevan <code>value="&lt;%= datos.nombre %&gt;"</code>. Se quita <code>required</code> del input para que se vea el mensaje del servidor (la validación que no se puede saltar).
+4. <strong>Botón Volver</strong>: <code>&lt;a class="btn btn-secondary" href="/pokemon"&gt;Volver&lt;/a&gt;</code> (un enlace con aspecto de botón; sin JS).</p>
+<p>Comprobaciones: nivel 150 → «Revisa el tipo y el nivel (1-100)»; editar con 300 → alerta «No se pudo editar».</p>
+<h3 id="resumen-u28">Resumen U2.8</h3>
+<ol>
+<li>CRUD = Crear, Leer, Actualizar, Borrar ↔ POST, GET, PUT, DELETE. 2. <code>express.urlencoded()</code> y <code>express.json()</code> rellenan <code>req.body</code>. 3. <code>/:id</code> en la ruta → <code>req.params.id</code>. 4. Tras crear, <code>redirect</code> al listado. 5. DELETE y PUT desde el navegador con <code>fetch</code>: el servidor responde JSON. 6. <code>/crear</code> antes que <code>/:id</code>.</li>
+</ol>
+<hr />
+<h1 id="chuleta-rapida-repaso-de-ultima-hora">CHULETA RÁPIDA (repaso de última hora)</h1>
+<h2 id="conceptos-que-suelen-caer">Conceptos que suelen caer</h2>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Respuesta corta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node.js</td>
+<td>Entorno de ejecución (runtime) de JS fuera del navegador, basado en V8 (C++)</td>
+</tr>
+<tr>
+<td>¿Framework? ¿Librería?</td>
+<td>Ninguno de los dos</td>
+</tr>
+<tr>
+<td>Modelo</td>
+<td>Asíncrono, no bloqueante, orientado a eventos, <strong>un solo hilo</strong></td>
+</tr>
+<tr>
+<td>Concurrencia vs paralelismo</td>
+<td>Concurrencia: 1 hilo alterna tareas (Node). Paralelismo: varios hilos a la vez</td>
+</tr>
+<tr>
+<td>Event loop</td>
+<td>Si la pila está vacía, saca el siguiente callback de la cola y lo mete en la pila</td>
+</tr>
+<tr>
+<td>Cuándo NO usar Node</td>
+<td>Cálculo intensivo (bloquea el único hilo)</td>
+</tr>
+<tr>
+<td>Stack MEAN</td>
+<td>MongoDB + Express + Angular + Node</td>
+</tr>
+<tr>
+<td>Callback</td>
+<td>Función pasada a otra para ejecutarla más tarde; convención <code>(err, datos)</code></td>
+</tr>
+<tr>
+<td>Promesa</td>
+<td>Resultado futuro: pending → fulfilled (<code>then</code>) / rejected (<code>catch</code>)</td>
+</tr>
+<tr>
+<td>async/await</td>
+<td>Azúcar sobre promesas; errores con try/catch; <code>async</code> devuelve promesa</td>
+</tr>
+<tr>
+<td><code>Promise.all</code></td>
+<td>Espera a varias promesas a la vez</td>
+</tr>
+<tr>
+<td>CommonJS vs ESM</td>
+<td><code>require</code>/<code>module.exports</code> vs <code>import</code>/<code>export</code> (<code>.mjs</code> o <code>"type":"module"</code>)</td>
+</tr>
+<tr>
+<td><code>^1.6.0</code></td>
+<td>1.6.0 o 1.x posterior</td>
+</tr>
+<tr>
+<td><code>package-lock.json</code></td>
+<td>Versiones exactas instaladas</td>
+</tr>
+<tr>
+<td><code>node_modules</code></td>
+<td>Código de paquetes; <strong>no se sube</strong> (<code>.gitignore</code>)</td>
+</tr>
+<tr>
+<td><code>npx</code></td>
+<td>Ejecuta un paquete sin instalarlo globalmente</td>
+</tr>
+<tr>
+<td><code>--watch</code></td>
+<td>Reinicia al guardar (incluido en Node)</td>
+</tr>
+<tr>
+<td>Buffer</td>
+<td>Bytes de tamaño fijo (<code>Buffer.alloc</code>, <code>Buffer.from</code>)</td>
+</tr>
+<tr>
+<td>Stream</td>
+<td>Datos a trozos (chunks): <code>data</code>, <code>end</code>, <code>error</code>, <code>pipe</code></td>
+</tr>
+<tr>
+<td>EventEmitter</td>
+<td><code>on</code>, <code>once</code>, <code>emit</code>, <code>removeAllListeners</code>; <code>class X extends EventEmitter</code> + <code>super()</code></td>
+</tr>
+<tr>
+<td><code>__dirname</code> vs <code>process.cwd()</code></td>
+<td>Carpeta del fichero vs carpeta desde donde se lanza <code>node</code></td>
+</tr>
+<tr>
+<td><code>process.argv.slice(2)</code></td>
+<td>Argumentos del usuario (como texto)</td>
+</tr>
+<tr>
+<td><code>process.exit(1)</code></td>
+<td>Termina con error</td>
+</tr>
+<tr>
+<td><code>process.env.PORT \|\| 3000</code></td>
+<td>Puerto del entorno o por defecto</td>
+</tr>
+<tr>
+<td>2xx/3xx/4xx/5xx</td>
+<td>OK / redirección / error cliente / error servidor</td>
+</tr>
+<tr>
+<td><code>res.end()</code></td>
+<td>Obligatorio para cerrar la respuesta en <code>http</code></td>
+</tr>
+<tr>
+<td>GET vs POST</td>
+<td>Datos en URL vs en el cuerpo. Seguridad = HTTPS</td>
+</tr>
+<tr>
+<td>Middleware</td>
+<td><code>(req, res, next)</code>; si no responde, <code>next()</code></td>
+</tr>
+<tr>
+<td>404 en Express</td>
+<td><code>app.use(...)</code> <strong>al final</strong> (Express 5: no <code>app.get('*')</code>)</td>
+</tr>
+<tr>
+<td><code>&lt;%= %&gt;</code> / <code>&lt;% %&gt;</code> / <code>&lt;%- %&gt;</code></td>
+<td>Escribe escapado / ejecuta JS / escribe sin escapar (include)</td>
+</tr>
+<tr>
+<td>XSS</td>
+<td>Se evita con <code>&lt;%=</code></td>
+</tr>
+<tr>
+<td>Router</td>
+<td><code>express.Router()</code> + <code>module.exports</code> + <code>app.use('/prefijo', require(...))</code></td>
+</tr>
+<tr>
+<td>MongoDB</td>
+<td>Colección = tabla, documento = fila, campo = columna, <code>_id</code></td>
+</tr>
+<tr>
+<td>Atlas</td>
+<td>Cluster M0 + usuario BD + Network Access (0.0.0.0/0) + cadena</td>
+</tr>
+<tr>
+<td><code>.env</code> / <code>.env.example</code></td>
+<td>Secretos, no se sube / plantilla, sí se sube</td>
+</tr>
+<tr>
+<td><code>dotenv</code></td>
+<td><code>require('dotenv').config()</code> <strong>primera línea</strong></td>
+</tr>
+<tr>
+<td>Mongoose</td>
+<td>ODM: esquema, modelo (3.er parámetro = colección), consultas con promesas</td>
+</tr>
+<tr>
+<td>CRUD</td>
+<td>POST create · GET find/findById · PUT findByIdAndUpdate · DELETE findByIdAndDelete</td>
+</tr>
+<tr>
+<td>Formularios HTML</td>
+<td>Solo GET/POST → DELETE/PUT con <code>fetch</code></td>
+</tr>
+<tr>
+<td><code>req.params</code> / <code>req.body</code></td>
+<td>Parte <code>:id</code> de la URL / datos del formulario o JSON</td>
+</tr>
+<tr>
+<td><code>express.urlencoded</code> / <code>express.json</code></td>
+<td>Formularios / JSON → <code>req.body</code></td>
+</tr>
+<tr>
+<td><code>runValidators: true</code></td>
+<td>Aplica el esquema al actualizar</td>
+</tr>
+</tbody>
+</table>
+<h2 id="plantilla-minima-de-proyecto-express-mongoose-ejs">Plantilla mínima de proyecto Express + Mongoose + EJS</h2>
+<pre><code>proyecto/
+├── .env  .env.example  .gitignore
+├── app.js
+├── package.json
+├── models/pokemon.js
+├── routes/web.js  routes/pokemon.js
+├── public/css/estilos.css
+└── views/{index,404,pokemon,crear,detalle}.ejs  partials/{cabecera,pie}.ejs
+</code></pre>
+<pre><code class="language-js">require('dotenv').config({ quiet: true })
+const express = require('express')
+const mongoose = require('mongoose')
+const app = express()
+const PORT = process.env.PORT || 3000
+
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() =&gt; console.log('Base de datos conectada'))
+  .catch((err) =&gt; console.error('Error BD:', err.message))
+
+app.set('view engine', 'ejs')
+app.set('views', __dirname + '/views')
+app.use(express.static(__dirname + '/public'))
+app.use(express.urlencoded({ extended: true }))
+app.use(express.json())
+
+app.use('/', require('./routes/web'))
+app.use('/pokemon', require('./routes/pokemon'))
+app.use((req, res) =&gt; { res.status(404).render('404', { titulo: 'Error 404' }) })
+
+app.listen(PORT, () =&gt; console.log(`Servidor en http://localhost:${PORT}`))
+</code></pre>
+<h2 id="comandos">Comandos</h2>
+<pre><code>node fichero.js        node --watch app.js      node            (REPL, .exit)
+npm init -y            npm install x            npm i -D x      npm uninstall x
+npm install            npm start                npm run dev     npx x
+node -v   npm -v       Ctrl + C (parar)
+</code></pre>
+<h2 id="errores-y-su-causa-los-mas-preguntados">Errores y su causa (los más preguntados)</h2>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Causa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sale el 3 antes que el 2 / orden raro</td>
+<td>Asincronía: callbacks van a la cola</td>
+</tr>
+<tr>
+<td><code>ReferenceError: x is not defined</code></td>
+<td>Variable inexistente o nombre distinto entre <code>render</code> y vista</td>
+</tr>
+<tr>
+<td><code>Cannot GET /ruta</code></td>
+<td>Ruta no definida / falta <code>app.use</code> / falta <code>module.exports = router</code></td>
+</tr>
+<tr>
+<td><code>/acerca</code> da 404</td>
+<td>Ruta escrita después de la 404</td>
+</tr>
+<tr>
+<td><code>Failed to lookup view</code></td>
+<td><code>.ejs</code> no está en <code>views/</code> o nombre/extensión mal</td>
+</tr>
+<tr>
+<td><code>/crear</code> se interpreta como id</td>
+<td><code>/crear</code> está después de <code>/:id</code></td>
+</tr>
+<tr>
+<td><code>uri must be a string</code></td>
+<td><code>.env</code> mal o <code>dotenv</code> no es la primera línea</td>
+</tr>
+<tr>
+<td><code>bad auth</code></td>
+<td>Usuario/contraseña de BD mal</td>
+</tr>
+<tr>
+<td><code>IP that isn't whitelisted</code></td>
+<td>Falta Network Access</td>
+</tr>
+<tr>
+<td>Lista vacía con Mongoose</td>
+<td>URI sin <code>/nombreBD</code> o falta el 3.er parámetro del <code>model</code></td>
+</tr>
+<tr>
+<td><code>req.body</code> undefined</td>
+<td>Falta <code>express.urlencoded()</code> / <code>express.json()</code></td>
+</tr>
+<tr>
+<td>Navegador "cargando" siempre</td>
+<td>Falta <code>res.end()</code></td>
+</tr>
+<tr>
+<td>PowerShell: scripts deshabilitados</td>
+<td><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="simulacro-de-examen-con-soluciones">SIMULACRO DE EXAMEN (con soluciones)</h1>
+<p>Haz primero el simulacro sin mirar las soluciones. Las soluciones prácticas están como código en <code>codigo/simulacro/</code>.</p>
+<h2 id="parte-a-teoria-tipo-test-respuesta-corta">Parte A · Teoría (tipo test / respuesta corta)</h2>
+<ol>
+<li>¿Qué es Node.js y qué motor usa? ¿Es un framework?</li>
+<li>Diferencia entre <strong>concurrencia</strong> y <strong>paralelismo</strong>. ¿Cuál usa Node?</li>
+<li>¿Qué diferencia hay entre <code>fs.readFileSync</code> y <code>fs.readFile</code>? Indica el orden de salida de cada ejemplo.</li>
+<li>Explica el event loop con las tres piezas: pila, APIs de Node y cola de callbacks.</li>
+<li>¿En qué orden salen los números?</li>
+</ol>
+<pre><code class="language-js">console.log('1')
+setTimeout(() =&gt; console.log('2'), 0)
+console.log('3')
+</code></pre>
+<ol start="6">
+<li>¿Qué es el <em>callback hell</em> y cómo se evita?</li>
+<li>Estados de una promesa y métodos para reaccionar a cada uno.</li>
+<li>¿Qué devuelve una función <code>async</code>? ¿Dónde se puede usar <code>await</code>?</li>
+<li>CommonJS vs módulos ES: sintaxis y cuándo se usa cada uno.</li>
+<li>¿Qué significa <code>^1.6.0</code>? ¿Para qué sirve <code>package-lock.json</code>? ¿Por qué no se sube <code>node_modules</code>?</li>
+<li>Local vs global vs <code>npx</code>.</li>
+<li>¿Qué hace <code>process.argv.slice(2)</code>? ¿Qué tipo de dato llega?</li>
+<li><code>__dirname</code> vs <code>process.cwd()</code>.</li>
+<li>Buffer vs stream. ¿Qué hace <code>pipe</code>? ¿Qué eventos tiene un stream de lectura?</li>
+<li><code>on</code> vs <code>once</code> en <code>EventEmitter</code>. ¿Para qué sirve <code>super()</code>?</li>
+<li>Significado de los códigos 200, 201, 302, 400, 404, 500.</li>
+<li>GET vs POST. ¿Es POST seguro por sí solo?</li>
+<li>¿Qué pasa si no se llama a <code>res.end()</code>?</li>
+<li>¿Qué es un middleware? ¿Por qué la 404 va la última?</li>
+<li>Diferencia entre <code>&lt;%= %&gt;</code>, <code>&lt;% %&gt;</code> y <code>&lt;%- %&gt;</code>. ¿Cuál evita XSS?</li>
+<li>¿Cómo se conectan los routers en <code>app.js</code>? Si en el router hay <code>router.get('/crear')</code> y el prefijo es <code>/pokemon</code>, ¿qué URL resulta?</li>
+<li>Equivalencias SQL ↔ MongoDB.</li>
+<li>¿Por qué no se pone la cadena de conexión en el código? ¿Qué diferencia hay entre <code>.env</code> y <code>.env.example</code>?</li>
+<li>¿Qué es Mongoose y qué es el tercer parámetro de <code>mongoose.model</code>?</li>
+<li>¿Por qué se usa <code>fetch</code> para DELETE y PUT? ¿Por qué <code>/crear</code> va antes que <code>/:id</code>?</li>
+</ol>
+<h3 id="soluciones-parte-a">Soluciones Parte A</h3>
+<ol>
+<li>Entorno de ejecución de JS fuera del navegador, motor <strong>V8</strong> (Chrome, C++). <strong>No</strong> es framework ni librería.</li>
+<li>Concurrencia = un hilo alterna tareas; paralelismo = varios hilos a la vez. Node: <strong>concurrencia</strong> (un hilo + event loop).</li>
+<li><code>readFileSync</code> es <strong>bloqueante</strong> (Node espera; orden 1-2-3 del código). <code>readFile</code> es <strong>asíncrono</strong> con callback: el "pedida la lectura" sale antes que el contenido.</li>
+<li>La <strong>pila</strong> ejecuta el JS; las <strong>APIs de Node</strong> (fs, red, timers) trabajan "por detrás"; al terminar dejan su callback en la <strong>cola</strong>; el <strong>event loop</strong> mete el siguiente callback en la pila cuando está vacía.</li>
+<li><code>1, 3, 2</code>.</li>
+<li>Callbacks anidados en pirámide. Se evita con funciones con nombre y, mejor, con <strong>promesas</strong> y <strong>async/await</strong>.</li>
+<li><code>pending</code> → <code>fulfilled</code> (<code>resolve</code> → <code>.then</code>) o <code>rejected</code> (<code>reject</code> → <code>.catch</code>); solo cambia una vez.</li>
+<li>Una <strong>promesa</strong>. <code>await</code> solo dentro de funciones <code>async</code> (en CommonJS).</li>
+<li>CommonJS: <code>module.exports</code> / <code>require</code> (Node + Express, extensión opcional). ESM: <code>export</code> / <code>import</code> (Angular/TS; <code>.mjs</code> o <code>"type": "module"</code>; extensión obligatoria).</li>
+<li>1.6.0 o una 1.x más moderna. <code>package-lock.json</code> guarda las versiones exactas. <code>node_modules</code> pesa cientos de MB y se regenera con <code>npm install</code>.</li>
+<li>Local: <code>node_modules</code> del proyecto + <code>package.json</code>. Global (<code>-g</code>): herramientas de consola (<code>tsc</code>, <code>ng</code>). <code>npx</code>: ejecuta sin instalar globalmente.</li>
+<li>Devuelve los argumentos escritos tras <code>node fichero.js</code> (quita <code>node</code> y el script). Llegan como <strong>texto</strong>; hay que convertir (<code>Number</code>).</li>
+<li><code>__dirname</code> = carpeta del fichero; <code>process.cwd()</code> = carpeta desde la que se ejecuta <code>node</code>.</li>
+<li>Buffer = bytes de tamaño fijo; stream = datos a trozos. <code>pipe</code> conecta lectura con escritura. Eventos: <code>data</code>, <code>end</code>, <code>error</code>.</li>
+<li><code>on</code> siempre; <code>once</code> solo la primera vez. <code>super()</code> llama al constructor del padre (obligatorio al heredar).</li>
+<li>200 OK · 201 Creado · 302 Redirección · 400 Petición incorrecta · 404 No encontrado · 500 Error del servidor.</li>
+<li>GET: datos en la URL; POST: en el cuerpo. No: la seguridad la da <strong>HTTPS</strong>.</li>
+<li>El navegador se queda cargando indefinidamente.</li>
+<li>Función <code>(req, res, next)</code> en medio de la petición; si no responde, <code>next()</code>. La 404 es un <code>app.use</code> sin ruta que responde a todo; si fuera antes, taparía las demás rutas.</li>
+<li><code>&lt;%= %&gt;</code> escribe escapado (<strong>evita XSS</strong>), <code>&lt;% %&gt;</code> ejecuta JS sin escribir, <code>&lt;%- %&gt;</code> escribe sin escapar (para <code>include</code>).</li>
+<li><code>app.use('/pokemon', require('./routes/pokemon'))</code> → URL <code>/pokemon/crear</code>.</li>
+<li>BD↔BD, Tabla↔Colección, Fila↔Documento, Columna↔Campo, PK↔<code>_id</code>.</li>
+<li>Porque cualquiera con acceso al repo vería usuario y contraseña. <code>.env</code> tiene valores reales (en <code>.gitignore</code>); <code>.env.example</code> es plantilla sin valores reales (sí se sube).</li>
+<li>ODM para MongoDB con esquemas, validación y consultas. El 3.er parámetro es el <strong>nombre exacto de la colección</strong> en Atlas.</li>
+<li>Un <code>&lt;form&gt;</code> solo envía GET/POST. Si <code>/:id</code> va antes, Express interpretaría "crear" como un id.</li>
+</ol>
+<h2 id="parte-b-predice-la-salida">Parte B · Predice la salida</h2>
+<p><strong>B1.</strong></p>
+<pre><code class="language-js">const fs = require('fs')
+console.log('A')
+fs.readFile(__filename, () =&gt; console.log('B'))
+setTimeout(() =&gt; console.log('C'), 0)
+console.log('D')
+</code></pre>
+<p>Solución: <code>A, D, C, B</code> (típico).</p>
+<p><strong>B2.</strong></p>
+<pre><code class="language-js">const EventEmitter = require('events')
+const e = new EventEmitter()
+e.once('x', () =&gt; console.log('once'))
+e.on('x', () =&gt; console.log('on'))
+e.emit('x'); e.emit('x')
+</code></pre>
+<p>Solución: <code>once, on, on</code>.</p>
+<p><strong>B3.</strong></p>
+<pre><code class="language-js">const [a, b] = process.argv.slice(2).map(Number)
+console.log(a + b)
+</code></pre>
+<p>Ejecutado con <code>node t.js 4 5</code> → <code>9</code>. Sin <code>.map(Number)</code> sería <code>"45"</code>.</p>
+<p><strong>B4.</strong> <code>Buffer.byteLength('½ + ¼ = ¾')</code> y <code>'½ + ¼ = ¾'.length</code> → <code>12</code> y <code>9</code>.</p>
+<p><strong>B5.</strong> Con prefijo <code>app.use('/pokemon', router)</code> y <code>router.get('/:id')</code>, ¿qué es <code>req.params.id</code> para <code>/pokemon/hola</code>? → <code>"hola"</code>.</p>
+<h2 id="parte-c-ejercicios-practicos">Parte C · Ejercicios prácticos</h2>
+<blockquote>
+<p>Soluciones ejecutables en <code>codigo/simulacro/</code>.</p>
+</blockquote>
+<p><strong>C1 (core).</strong> Crea <code>resumen.js</code>: lee <code>a.txt</code>, <code>b.txt</code> y <code>c.txt</code> <strong>en paralelo</strong> con <code>Promise.all</code>, y escribe en <code>resumen.txt</code> una línea por fichero con su nombre y su número de caracteres. Si algo falla, muestra el error y <code>process.exit(1)</code>.</p>
+<p><strong>C2 (core + eventos).</strong> Crea una clase <code>Temporizador extends EventEmitter</code> que emita <code>'segundo'</code> cada segundo (con el número) y <code>'fin'</code> a los N segundos (N por <code>process.argv</code>). Escucha ambos eventos y para el intervalo al final.</p>
+<p><strong>C3 (http).</strong> Servidor <code>http</code> con: <code>/</code> → "Inicio"; <code>/suma?a=2&amp;b=3</code> → "5"; <code>/saludo?nombre=Ana</code> → "Hola Ana"; otra ruta → 404. Usa <code>new URL(req.url, 'http://localhost')</code>.</p>
+<p><strong>C4 (Express + EJS).</strong> App Express con rutas <code>/</code> y <code>/libros</code> (array fijo de libros con título, autor y año), vistas EJS con parciales, y 404 al final. En <code>/libros</code> muestra tabla con <code>forEach</code>, y el aviso "No hay libros" si el array está vacío.</p>
+<p><strong>C5 (Router).</strong> Pasa las rutas de C4 a <code>routes/web.js</code> y <code>routes/libros.js</code> con <code>express.Router()</code>.</p>
+<p><strong>C6 (Mongoose + CRUD).</strong> Modelo <code>Libro</code> (<code>titulo</code> y <code>autor</code> obligatorios, <code>anio</code> Number 1000–2100) sobre la colección <code>libros</code>. Implementa listar, crear (con validación en servidor y mensaje de error), detalle, editar (PUT con fetch) y eliminar (DELETE con fetch y <code>confirm</code>). Credenciales en <code>.env</code>.</p>
+<h2 id="parte-d-preguntas-de-encuentra-el-fallo">Parte D · Preguntas de "encuentra el fallo"</h2>
+<ol>
+<li><code>app.use((req,res)=&gt;res.status(404).send('404'))</code> está antes de <code>app.get('/contacto', …)</code>. → <code>/contacto</code> siempre da 404; mover la 404 al final.</li>
+<li><code>res.render('acerca', { companeros })</code> y la vista usa <code>equipo.forEach</code>. → <code>equipo is not defined</code>; mismo nombre.</li>
+<li><code>router.get('/:id', …)</code> escrito antes que <code>router.get('/crear', …)</code>. → <code>/crear</code> se trata como id.</li>
+<li><code>require('dotenv').config()</code> está en la línea 5, después de <code>mongoose.connect(process.env.MONGODB_URI)</code>. → <code>uri must be a string</code>; <code>dotenv</code> debe ir primero.</li>
+<li><code>fs.readFile('a.txt', (err, datos) =&gt; console.log(datos))</code> → imprime un <strong>Buffer</strong>; falta <code>'utf8'</code>.</li>
+<li>Formulario HTML con <code>method="DELETE"</code> → el navegador lo trata como GET; usar <code>fetch</code>.</li>
+<li><code>mongoose.model('Pokemon', schema)</code> y la colección en Atlas es <code>pokemon</code> → Mongoose busca <code>pokemons</code>; falta el 3.er parámetro.</li>
+<li><code>.gitignore</code> no contiene <code>.env</code> → la cadena de conexión acaba en GitHub.</li>
+</ol></main>
+<script>
+function f(v){v=v.toLowerCase();document.querySelectorAll('nav a').forEach(a=>{a.style.display=a.textContent.toLowerCase().includes(v)?'':'none'})}
+</script></body></html>

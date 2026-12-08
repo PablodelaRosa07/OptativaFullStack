@@ -1,0 +1,53 @@
+<%- include('partials/cabecera') %>
+  <% if (error) { %>
+    <h1>Error</h1>
+    <p><%= mensaje %></p>
+    <a class="btn btn-dark" href="/pokemon">Volver</a>
+  <% } else { %>
+    <h1>Detalle del Pokémon</h1>
+
+    <!-- EDITAR: PUT con fetch -->
+    <form id="editar" data-id="<%= pokemon.id %>">
+      <input class="form-control my-2" name="nombre" value="<%= pokemon.nombre %>">
+      <input class="form-control my-2" name="tipo" value="<%= pokemon.tipo %>">
+      <input class="form-control my-2" name="descripcion" value="<%= pokemon.descripcion %>">
+      <input class="form-control my-2" type="number" name="nivel"
+             min="1" max="100" value="<%= pokemon.nivel %>">
+      <button class="btn btn-warning">Guardar cambios</button>
+    </form>
+
+    <hr>
+    <!-- ELIMINAR: DELETE con fetch -->
+    <button class="btn btn-danger" id="eliminar"
+            data-id="<%= pokemon.id %>">Eliminar</button>
+    <a class="btn btn-secondary" href="/pokemon">Volver</a>
+
+    <script>
+      // ---------- ELIMINAR (DELETE) ----------
+      const btn = document.querySelector('#eliminar')
+      btn?.addEventListener('click', async () => {
+        if (!confirm('¿Seguro?')) return
+        const url = `/pokemon/${btn.dataset.id}`
+        const resp = await fetch(url, { method: 'DELETE' })
+        const res = await resp.json()
+        if (res.estado) window.location.href = '/pokemon'
+        else alert(res.mensaje)
+      })
+
+      // ---------- EDITAR (PUT) ----------
+      const form = document.querySelector('#editar')
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault() // no recargar la página
+        const datos = Object.fromEntries(new FormData(form))
+        const resp = await fetch(`/pokemon/${form.dataset.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datos)
+        })
+        const res = await resp.json()
+        if (res.estado) window.location.href = '/pokemon'
+        else alert(res.mensaje)
+      })
+    </script>
+  <% } %>
+<%- include('partials/pie') %>

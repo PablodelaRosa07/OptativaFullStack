@@ -1,0 +1,26 @@
+<%- include('partials/cabecera') %>
+  <h1><%= titulo %></h1>
+
+  <% if (arrayEntrenadores.length > 0) { %>
+    <table class="table">
+      <thead class="table-dark">
+        <tr>
+          <th>Nombre</th>
+          <th>Ciudad</th>
+          <th>Medallas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% arrayEntrenadores.forEach(entrenador => { %>
+          <tr>
+            <td><%= entrenador.nombre %></td>
+            <td><%= entrenador.ciudad %></td>
+            <td><%= entrenador.medallas %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <div class="alert alert-info">No hay entrenadores todavía.</div>
+  <% } %>
+<%- include('partials/pie') %>

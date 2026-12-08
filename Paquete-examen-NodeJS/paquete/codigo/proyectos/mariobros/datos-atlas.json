@@ -1,0 +1,6 @@
+[
+  { "nombre": "Mario",  "especie": "Humano",    "habilidad": "Salto" },
+  { "nombre": "Luigi",  "especie": "Humano",    "habilidad": "Supersalto" },
+  { "nombre": "Bowser", "especie": "Koopa",     "habilidad": "Aliento de fuego" },
+  { "nombre": "Toad",   "especie": "Champiñón", "habilidad": "Correr rápido" }
+]

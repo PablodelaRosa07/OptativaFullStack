@@ -1,0 +1,14 @@
+body {
+  font-family: Arial, sans-serif;
+}
+nav.navbar {
+  background: #903163 !important;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+}
+footer {
+  margin-top: 40px;
+  color: #777;
+}

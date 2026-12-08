@@ -1,0 +1,9 @@
+<%- include('partials/cabecera') %>
+  <h1><%= titulo %></h1>
+  <p>Este proyecto lo hemos hecho:</p>
+  <ul>
+    <% equipo.forEach(persona => { %>
+      <li><%= persona %></li>
+    <% }) %>
+  </ul>
+<%- include('partials/pie') %>

@@ -1,0 +1,34 @@
+<%- include('partials/cabecera') %>
+  <h1>Listado de Pokémon</h1>
+  <a class="btn btn-dark mb-3" href="/pokemon/crear">Nuevo Pokémon</a>
+
+  <% if (arrayPokemon.length > 0) { %>
+    <table class="table">
+      <thead class="table-dark">
+        <tr>
+          <th>Nombre</th>
+          <th>Tipo</th>
+          <th>Descripción</th>
+          <th>Nivel</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% arrayPokemon.forEach(pokemon => { %>
+          <tr>
+            <td><%= pokemon.nombre %></td>
+            <td><%= pokemon.tipo %></td>
+            <td><%= pokemon.descripcion %></td>
+            <td><%= pokemon.nivel ?? '-' %></td>
+            <td>
+              <a class="btn btn-warning btn-sm"
+                 href="/pokemon/<%= pokemon.id %>">Editar</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <div class="alert alert-info">No hay Pokémon todavía.</div>
+  <% } %>
+<%- include('partials/pie') %>

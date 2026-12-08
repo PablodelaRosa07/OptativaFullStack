@@ -1,0 +1,13 @@
+<%- include('partials/cabecera') %>
+  <h1>Nuevo libro</h1>
+  <% if (typeof error !== 'undefined') { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+  <form action="/libros" method="POST">
+    <input class="form-control my-2" name="titulo" placeholder="Título" value="<%= datos.titulo %>">
+    <input class="form-control my-2" name="autor" placeholder="Autor" value="<%= datos.autor %>">
+    <input class="form-control my-2" type="number" name="anio" placeholder="Año" value="<%= datos.anio %>">
+    <button class="btn btn-dark" type="submit">Agregar</button>
+    <a class="btn btn-secondary" href="/libros">Volver</a>
+  </form>
+<%- include('partials/pie') %>

@@ -1,0 +1,20 @@
+<%- include('partials/cabecera') %>
+  <h1>Nuevo Pokémon</h1>
+
+  <% if (typeof error !== 'undefined') { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+
+  <form action="/pokemon" method="POST">
+    <input class="form-control my-2" name="nombre"
+           placeholder="Nombre" value="<%= datos.nombre %>">
+    <input class="form-control my-2" name="tipo"
+           placeholder="Tipo" value="<%= datos.tipo %>">
+    <input class="form-control my-2" name="descripcion"
+           placeholder="Descripción" value="<%= datos.descripcion %>">
+    <input class="form-control my-2" type="number" name="nivel"
+           min="1" max="100" placeholder="Nivel" value="<%= datos.nivel %>">
+    <button class="btn btn-dark" type="submit">Agregar</button>
+    <a class="btn btn-secondary" href="/pokemon">Volver</a>
+  </form>
+<%- include('partials/pie') %>

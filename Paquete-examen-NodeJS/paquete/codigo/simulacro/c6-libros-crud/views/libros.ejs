@@ -1,0 +1,23 @@
+<%- include('partials/cabecera') %>
+  <h1>Libros</h1>
+  <a class="btn btn-dark mb-3" href="/libros/crear">Nuevo libro</a>
+  <% if (arrayLibros.length > 0) { %>
+    <table class="table">
+      <thead class="table-dark">
+        <tr><th>Título</th><th>Autor</th><th>Año</th><th>Acción</th></tr>
+      </thead>
+      <tbody>
+        <% arrayLibros.forEach(libro => { %>
+          <tr>
+            <td><%= libro.titulo %></td>
+            <td><%= libro.autor %></td>
+            <td><%= libro.anio ?? '-' %></td>
+            <td><a class="btn btn-warning btn-sm" href="/libros/<%= libro.id %>">Editar</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <div class="alert alert-info">No hay libros.</div>
+  <% } %>
+<%- include('partials/pie') %>
