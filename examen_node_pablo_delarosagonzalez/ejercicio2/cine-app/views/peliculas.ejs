@@ -1,0 +1,38 @@
+<%- include('partials/cabecera') %>
+
+<main>
+    <h1><%= titulo %></h1>
+
+    <% if (peliculas.length === 0){ %>
+        <p>No hay películas que mostrar.</p>
+    <% } else { %>
+        <p>Total: <%= peliculas.length %> películas</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Género</th>
+                    <th>Duración</th>
+                    <th>Nota</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% peliculas.forEach(function (pelicula){ %>
+                    <tr>
+                        <td>
+                            <%= pelicula.titulo %>
+                            <% if (pelicula.nota >= 8){ %>
+                                (recomendada)
+                            <% } %>
+                        </td>
+                        <td><%= pelicula.genero %></td>
+                        <td><%= pelicula.duracion %></td>
+                        <td><%= pelicula.nota %></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    <% } %>
+</main>
+
+<%- include('partials/pie') %>
